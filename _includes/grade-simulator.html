@@ -1,0 +1,54 @@
+{%- comment -%}
+  The grade simulator, rendered on /teaching/grades/. See "The grade simulator"
+  in CLAUDE.md. Every scheme in _data/grade_schemes/ is written into the page as
+  JSON below; grades.js reads it, so adding a course is one YAML file. The
+  replace stops a "</" in a scheme's text from ending the script element early.
+  Nothing a student types leaves the page or is stored.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/grades.css' | relative_url }}">
+<script type="application/json" id="grade-schemes">{{ site.data.grade_schemes | jsonify | replace: '</', '<\/' }}</script>
+
+<div class="gs" id="gs">
+  <p class="gs-lead">Enter your scores, see your grade so far, and find the score you need for the grade you want. A simulation only: nothing is saved, and scores clear when you close the page.</p>
+
+  <div class="gs-pick">
+    <label for="gs-sem">semester<select id="gs-sem"></select></label>
+    <label for="gs-crs">course<select id="gs-crs"></select></label>
+    <label for="gs-sec">section<select id="gs-sec"></select></label>
+  </div>
+
+  <div class="gs-mini" id="gs-mini" aria-hidden="true"><span>grade so far</span><span id="gs-miniV">-</span></div>
+
+  <section class="gs-card" id="gs-result" aria-live="polite">
+    <h2>your grade so far</h2>
+    <div class="gs-big"><span class="gs-num" id="gs-curV">-</span><span class="gs-letter" id="gs-curL"></span></div>
+    <p class="gs-sub" id="gs-curSub">No scores entered yet.</p>
+    <div class="gs-track" id="gs-track"></div>
+    <div id="gs-parts"></div>
+  </section>
+
+  <section class="gs-card">
+    <h2>what do I need?</h2>
+    <div class="gs-solve">
+      <label for="gs-tgt">solve for<select id="gs-tgt"></select></label>
+      <label for="gs-asm"><span>other ungraded items: assume <b id="gs-asmV">85</b>%</span><input type="range" id="gs-asm" min="0" max="100" step="1" value="85"></label>
+    </div>
+    <table class="gs-lad" id="gs-lad"></table>
+    <p class="gs-sub" id="gs-proj"></p>
+    <p class="gs-sub" id="gs-scaleNote"></p>
+  </section>
+
+  <section aria-label="Scores">
+    <div class="gs-bar">
+      <button class="gs-btn" id="gs-wiBtn" type="button" aria-pressed="false">what-if mode: off</button>
+      <button class="gs-btn" id="gs-clrWi" type="button">clear what-ifs</button>
+      <button class="gs-btn" id="gs-clrAll" type="button">clear all scores</button>
+      <p class="gs-mode" id="gs-modeTxt">Type each score from Blackboard, 0 to 100. Points work too: type 54/60. Leave a box empty if it is not graded yet.</p>
+    </div>
+    <div id="gs-cats"></div>
+    <ul class="gs-notes" id="gs-notes"></ul>
+  </section>
+</div>
+
+<noscript><p>The grade simulator needs JavaScript to do the math.</p></noscript>
+<script src="{{ '/assets/js/grades.js' | relative_url }}" defer></script>

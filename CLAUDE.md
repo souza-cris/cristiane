@@ -73,13 +73,14 @@ Always test locally before pushing. Pushing to `main` triggers `.github/workflow
   - Filter pages: `stories/*.md` and `bookmarks/*.md` — thin wrappers over the shared includes
 - **Config**: `_config.yml` holds site metadata, `updates_limit`, and the post permalink (`/stories/:year/:month/:day/:title/`). Content does not live here — Jekyll reads this file only at startup, so a rebuild will not pick up changes
 - **Styles**: Single file at `assets/css/style.css` (plain CSS, no preprocessor)
-- **Scripts**: `assets/js/search.js`, `quiz.js` and `unlock.js`
+- **Scripts**: `assets/js/search.js`, `quiz.js`, `unlock.js` and `grades.js`
 
 ## Key Conventions
 
 - All content lives in Markdown or YAML data files, never hardcoded in HTML templates. If you find yourself pasting the same markup into several pages, extract an include driven by a data file.
-- No JavaScript unless clearly justified, and any exception must be recorded. Mobile nav is CSS-only `<details>`/`<summary>`. There are exactly three scripts: the list search, justified in `specs/004-journey-and-search/plan.md`, the review game, justified in "The review game" below, and
-  `unlock.js`, justified in "Private pages" below.
+- No JavaScript unless clearly justified, and any exception must be recorded. Mobile nav is CSS-only `<details>`/`<summary>`. There are exactly four scripts: the list search, justified in `specs/004-journey-and-search/plan.md`, the review game, justified in "The review game" below,
+  `unlock.js`, justified in "Private pages" below, and `grades.js`, justified in
+  "The grade simulator" below.
 - Only GitHub Pages-supported plugins. No custom build tools or npm. This is why filter pages are written by hand rather than generated from data.
 - Use `| relative_url` filter for all internal links (required because of `baseurl`).
 - Section `url` values in `_data/sections.yml` are canonical **with a trailing
@@ -265,6 +266,35 @@ what a student's phone gets. It has no spec directory; this is the record.
   is `_includes/teaching-host.html`. `/teaching/play/` stays public. Re-run the
   lock tool after changing questions or that include. The questions are still
   readable in the public repository.
+
+## The grade simulator
+
+`/teaching/grades/` lets students pick a semester, course and section, type
+their scores, and see their grade so far, a projected final grade, and the
+score they need on any ungraded item for each letter. It has no spec directory;
+this is the record.
+
+- **Why there is script here.** Recomputing a weighted grade with dropped
+  scores on every keystroke, and searching for the score that reaches each
+  letter, cannot be done with markup and CSS. This is the site's fourth
+  JavaScript exception.
+- **One YAML file per course** in `_data/grade_schemes/`. The include writes
+  every file into the page as JSON (`jsonify`), so a new file shows up in the
+  menus on the next build with no other edit. The template with every field
+  explained is `tools/templates/grade_scheme.yml`.
+- **The math follows the course workbook** (`MIS 200-322 Grade Calculation.xlsx`):
+  a category averages its entered scores after dropping the lowest
+  `drop_lowest`, only when more scores than that are entered; an item bonus is
+  added to that item first; the grade so far is the weighted average over the
+  categories that have a score, which is what Blackboard calls Current Grade.
+  Results are not rounded.
+- **Nothing is stored or sent.** No localStorage, no cookies, no requests.
+  Scores live in the tab and clear when it closes, by the author's decision.
+- **The page is public**, like `/teaching/play/`, so students need no password.
+  Schemes are therefore readable in the public repository; never put anything
+  in them that is not already in the syllabus.
+- **Styles are `assets/css/grades.css`**, linked by the page itself, for the
+  same reason as `quiz.css`.
 
 ## Private pages
 

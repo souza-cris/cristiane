@@ -1,0 +1,425 @@
+/* Grade simulator (/teaching/grades/). Loaded by that page only, like quiz.css,
+   so the rest of the site does not carry it. Colors and fonts are the site's own
+   variables from style.css. */
+
+.gs {
+  --gs-ok: #3fb950;
+  --gs-wi: #d29922;
+  --gs-bad: #f85149;
+}
+
+.gs h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+}
+
+.gs-lead {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.gs-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.gs-pick label,
+.gs-solve label {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.gs select {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  min-height: 2.75rem;
+  min-width: 9rem;
+  padding: 0.35rem 0.9rem;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gs select:hover {
+  border-color: var(--accent);
+}
+
+.gs select:focus-visible,
+.gs input:focus-visible,
+.gs-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* Slim bar that keeps the grade in view while scores are typed further down.
+   grades.js shows it only once the result card has scrolled away. Fixed, not
+   sticky, so showing it never shifts the page under the reader. */
+.gs-mini {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(44rem, 100%);
+  z-index: 5;
+  display: none;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.gs-mini.is-on {
+  display: flex;
+}
+
+.gs-mini span:last-child {
+  color: var(--accent);
+}
+
+.gs-big {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.gs-num {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 12vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-letter {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gs-sub {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0;
+}
+
+/* Letter bands from the lowest passing letter to 100, with "now" and
+   "projected" markers. Band widths come from the scheme, in grades.js. */
+.gs-track {
+  position: relative;
+  display: flex;
+  height: 2.6rem;
+  margin: 1.9rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.gs-track span {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: 3px;
+  overflow: hidden;
+  border-right: 1px solid var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gs-mk {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  border-radius: 2px;
+  transition: left 0.35s;
+}
+
+.gs-mk i {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.gs-mk--now { background: var(--text); }
+.gs-mk--now i { top: 100%; margin-top: 4px; }
+.gs-mk--proj { background: var(--text-muted); }
+.gs-mk--proj i { bottom: 100%; margin-bottom: 4px; }
+
+.gs-part {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr) 4.4em;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.35rem 0;
+  font-size: 0.85rem;
+}
+
+.gs-meter {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gs-meter div {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.35s;
+}
+
+.gs-part b {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gs-solve {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gs-solve select {
+  width: 100%;
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--code-bg);
+}
+
+.gs-solve b {
+  color: var(--accent);
+}
+
+.gs input[type="range"] {
+  width: 100%;
+  min-height: 2rem;
+  accent-color: var(--accent);
+}
+
+.gs-lad {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.gs-lad td {
+  padding: 0.45rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.gs-lad td:first-child {
+  width: 3em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.gs-lad td:nth-child(2) {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.gs-lad td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-lad tr.is-next td {
+  background: rgba(88, 166, 255, 0.1);
+}
+
+.gs-lad tr.is-next td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.gs-ok { color: var(--gs-ok); }
+.gs-no { color: var(--text-muted); }
+
+.gs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1.5rem 0 1rem;
+}
+
+/* Same pill as the home page links. */
+.gs-btn {
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.gs-btn:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent);
+}
+
+.gs-btn[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.gs-mode {
+  flex: 1 1 100%;
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.gs-mode.is-on {
+  color: var(--gs-wi);
+}
+
+.gs-cat h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.gs-cat h2 b {
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-rule {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.gs-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.2rem 1rem;
+}
+
+.gs-it {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.gs-it label {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.gs-it input {
+  width: 5.5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.gs-it input:focus {
+  border-color: var(--accent);
+}
+
+.gs-it input::placeholder {
+  color: var(--text-muted);
+}
+
+.gs-it input.is-whatif {
+  color: var(--gs-wi);
+  border: 1px dashed var(--gs-wi);
+}
+
+.gs-it input.is-bad {
+  border-color: var(--gs-bad);
+}
+
+.gs-it.is-dropped label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.gs-it small {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.gs-notes {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .gs-pick label {
+    flex: 1 1 100%;
+  }
+
+  .gs select {
+    width: 100%;
+  }
+
+  .gs-lad td:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-mk,
+  .gs-meter div {
+    transition: none;
+  }
+}

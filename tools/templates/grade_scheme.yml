@@ -1,0 +1,53 @@
+# Grade simulator scheme: copy to _data/grade_schemes/<semester>-<course>-<section>.yml
+# (for example spring-2027-mis-200-001.yml) and fill it from the syllabus.
+# The new semester, course and section show up on /teaching/grades/ on the next build.
+
+semester: "Spring 2027"        # shown in the Semester menu
+course: "MIS 200"              # shown in the Course menu
+sections: ["001", "002"]       # every section that uses exactly this scheme
+updated: "2027-01-10"          # when you last checked it against the syllabus
+source: "MIS 200 syllabus, Spring 2027"   # shown under the scores
+scale_note: "Letter cutoffs from the syllabus."
+
+# Each letter and the lowest percent that earns it, any order.
+# Letters with a minimum below 1 (F, FN) are not shown in the "what do I need" list.
+scale:
+  - { letter: "A", min: 90 }
+  - { letter: "B", min: 80 }
+  - { letter: "C", min: 70 }
+  - { letter: "D", min: 60 }
+  - { letter: "F", min: 0 }
+
+# Weights are percents and should add up to 100 (the page warns if they do not).
+# drop_lowest: how many of the lowest scores are dropped. A drop happens only when
+# more scores than that are entered, the same rule as the course Excel file.
+categories:
+  - id: "exams"                # short, unique, letters and digits
+    name: "Exams"
+    weight: 50
+    drop_lowest: 1
+    items:
+      - "Exam 1"
+      - "Exam 2"
+      - "Final Exam"
+  - id: "hw"
+    name: "Homework"
+    weight: 50
+    drop_lowest: 0
+    items:
+      - "HW 1"
+      - "HW 2"
+
+# Optional. apply "item": points added to one item's score (target = the item name,
+# spelled exactly as above). apply "overall": points added to the final percent.
+bonuses:
+  - id: "b1"
+    name: "Bonus on Exam 1"
+    max: 3
+    apply: "item"
+    target: "Exam 1"
+    help: "Up to 3 points added to your Exam 1 score."
+
+# Optional. Anything the math does not cover.
+notes:
+  - "Blackboard's Current Grade is your official grade. This page is a guide."
