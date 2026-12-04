@@ -10,5 +10,5 @@ type: talk
   {% include search-box.html target=".bookmark-list" label="search bookmarks" %}
 </div>
 
-{% assign filtered = site.data.bookmarks | where: "type", "talk" | sort: "addedDate" | reverse %}
+{% assign filtered = site.bookmarks | where: "type", "talk" | sort: "addedDate" | reverse %}
 {% include bookmark-list.html items=filtered empty="No talks yet." %}

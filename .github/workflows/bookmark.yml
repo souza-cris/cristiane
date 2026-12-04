@@ -1,0 +1,87 @@
+# Publishes a bookmark from the "New bookmark" form (spec 013).
+#
+# Runs only for issues labeled "bookmark" and opened by the repository owner, so
+# a stranger filling in the public form changes nothing. The form text is passed
+# through an environment variable, never pasted into a command.
+#
+# The entry must pass tools/check-data.rb. If it does not, the problems are
+# posted on the issue and nothing is published; edit the issue and the check
+# runs again.
+name: Publish bookmark
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: bookmark
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'bookmark') &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Write the bookmark file
+        id: write
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          CREATED: ${{ github.event.issue.created_at }}
+        run: |
+          # The date the form was sent, on Alabama time.
+          added=$(TZ=America/Chicago date -d "$CREATED" +%F)
+          if ! file=$(printf '%s' "$ISSUE_BODY" | ruby tools/bookmark-from-issue.rb "$added" 2> problem.txt); then
+            echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          if LANG=C.UTF-8 ruby tools/check-data.rb "$file" > problem.txt 2>&1; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report a problem
+        if: steps.write.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "This bookmark was not published. Edit the form above to fix it, and it will be checked again."
+            echo
+            echo '```'
+            cat problem.txt
+            echo '```'
+          } > comment.md
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+
+      - name: Commit, deploy and close
+        if: steps.write.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          FILE: ${{ steps.write.outputs.file }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$FILE"
+          git commit -m "Add bookmark from #$NUMBER"
+          git push origin HEAD:main
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --comment "Published as \`$FILE\`. It will be on crissouza.org/bookmarks/ in a minute or two."

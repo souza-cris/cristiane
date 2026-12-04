@@ -16,12 +16,12 @@ step with it, so the two never disagree. Anything below is specified but not bui
 
 Raised while doing other work and deliberately not pursued. No spec exists for any of these.
 
-- **A page per publication.** Publications live as entries in `_data/research.yml` and render
+- **A page per publication.** *Built in feature 013 (4 December 2026); kept here for the record.* Publications live as entries in `_data/research.yml` and render
   as one list, so they cannot each be found on their own terms. Giving each its own page would
   let individual work rank in search. Rejected inside feature 010 because it restructures the
   research section, which that feature put out of scope — but it is the single change most
   likely to help an academic site be found. See decision 5 in feature 010's research.
-- **A web-based editor for content.** Considered when looking at easier ways to add stories and
+- **A web-based editor for content.** *Feature 013 met the need differently: a GitHub issue form and workflow publish bookmarks with no editor on the site.* Considered when looking at easier ways to add stories and
   bookmarks, and set aside: a form-based CMS needs a large JavaScript bundle and an
   authentication service that GitHub Pages cannot host, which conflicts with three
   constitution principles. The templates and checker in `tools/` were built instead.

@@ -1,0 +1,20 @@
+# The teaching page (/teaching/). Public since 4 December 2026 (spec 013).
+#
+# intro : one or two sentences under the title
+# tools : one block per course tool. Each link needs a label, a url (a site
+#         path with trailing slash, or a full https:// address) and a note
+#         saying who it is for.
+
+intro: >-
+  Tools for the courses I teach in Management Information Systems at The University of Alabama.
+
+tools:
+  - label: "grade simulator"
+    url: "/teaching/grades/"
+    note: "For students: enter your scores, see your grade so far, and find the score you need for the grade you want."
+  - label: "join the review game"
+    url: "/teaching/play/"
+    note: "For students, during class: enter the code shown on the screen."
+  - label: "host the review game"
+    url: "/teaching/host/"
+    note: "For the instructor: the screen projected at the front of the room."

@@ -49,8 +49,8 @@
   Whether this page should be indexed. Computed once here so the rule lives in
   one place rather than being restated wherever it is needed.
 
-  Three cases say no: the 404, a password-protected page, and a filter page with
-  nothing on it.
+  Four cases say no: the 404, a password-protected page, a page that sets
+  `noindex: true` in its front matter, and a filter page with nothing on it.
   An empty filter page is `follow` as well as `noindex` — it is a dead end for a
   search engine but its links still lead to real content.
 
@@ -59,7 +59,7 @@
 {%- endcomment -%}
 {%- assign page_items = -1 -%}
 {%- if page.type -%}
-  {%- assign matched = site.data.bookmarks | where: 'type', page.type -%}
+  {%- assign matched = site.bookmarks | where: 'type', page.type -%}
   {%- assign page_items = matched.size -%}
 {%- elsif page.keyword -%}
   {%- assign matched = site.posts | where_exp: 'p', 'p.keywords contains page.keyword' -%}
@@ -68,6 +68,7 @@
 {%- assign page_noindex = false -%}
 {%- if page.url contains '404' -%}{%- assign page_noindex = true -%}{%- endif -%}
 {%- if page.locked -%}{%- assign page_noindex = true -%}{%- endif -%}
+{%- if page.noindex -%}{%- assign page_noindex = true -%}{%- endif -%}
 {%- if page_items == 0 -%}{%- assign page_noindex = true -%}{%- endif -%}
 
 <title>{{ page_title }}</title>
@@ -128,3 +129,24 @@
   it from somewhere else.
 {%- endcomment -%}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+
+{%- comment -%}
+  Google Scholar reads these on a publication's own page (spec 013). Authors are
+  one string in the data ("A, B, and C"), split here into one tag each. They
+  help Scholar match the page to the work; they do not guarantee it is indexed,
+  which also depends on Scholar finding the full text.
+{%- endcomment -%}
+{%- if page.layout == 'publication' %}
+<meta name="citation_title" content="{{ page.title | escape }}">
+{%- assign author_list = page.authors | replace: ', and ', ', ' | replace: ' and ', ', ' | split: ', ' %}
+{%- for a in author_list %}
+<meta name="citation_author" content="{{ a | strip | escape }}">
+{%- endfor %}
+{%- if page.year %}
+<meta name="citation_publication_date" content="{{ page.year }}">
+{%- endif %}
+{%- if page.venue != "" %}
+<meta name="citation_conference_title" content="{{ page.venue | replace: ' (presented)', '' | escape }}">
+{%- endif %}
+<meta name="citation_abstract_html_url" content="{{ page_url }}">
+{%- endif %}

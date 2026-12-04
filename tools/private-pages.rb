@@ -1,14 +1,14 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Locks and unlocks the private pages (research and teaching).
+# Locks and unlocks the private page (research). Teaching was made public on
+# 4 December 2026 (spec 013); its game host is now /teaching/host/.
 #
 #   bundle exec ruby tools/private-pages.rb lock      _private/ -> _data/locked.json
 #   bundle exec ruby tools/private-pages.rb unlock    _data/locked.json -> _private/
 #
 # Edit the readable files in _private/ (never committed), run `lock`, then
 # commit _data/locked.json. `unlock` restores _private/ on another computer.
-# Run `lock` again after editing the review game's questions or host screen.
 
 require 'io/console'
 require 'openssl'
@@ -20,7 +20,7 @@ require 'jekyll'
 ROOT = File.expand_path('..', __dir__)
 OUT = File.join(ROOT, '_data/locked.json')
 PRIVATE = File.join(ROOT, '_private')
-PAGES = %w[research teaching].freeze
+PAGES = %w[research].freeze
 ITERATIONS = 600_000
 MIN_LENGTH = 16
 

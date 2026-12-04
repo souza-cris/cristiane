@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website for Cristiane — a Jekyll static site hosted on GitHub Pages. Sections: Home, Journey, Stories, Publications, Bookmarks, plus password-protected Research and Teaching. Served at **https://crissouza.org**, at the domain root, so `baseurl` is `""` in `_config.yml`. It is still a project repo, so the custom domain is held by the `CNAME` file — do not delete it, and never pass `--baseurl` in the deploy workflow (a flag overrides the config, invisibly).
+Personal website for Cristiane — a Jekyll static site hosted on GitHub Pages. Sections: Home, Journey, Stories, Publications, Bookmarks, Teaching, plus password-protected Research. Served at **https://crissouza.org**, at the domain root, so `baseurl` is `""` in `_config.yml`. It is still a project repo, so the custom domain is held by the `CNAME` file — do not delete it, and never pass `--baseurl` in the deploy workflow (a flag overrides the config, invisibly).
 
 ## Build & Test
 
@@ -41,14 +41,20 @@ Always test locally before pushing. Pushing to `main` triggers `.github/workflow
 - **Content**:
   - Stories: `_posts/YYYY-MM-DD-title.md`, front matter carries `keywords` (a list) and `tldr`
   - Journey: `_data/journey.yml`
-  - Bookmarks: `_data/bookmarks.yml`, filter slugs in `_data/bookmark_types.yml`.
+  - Bookmarks: one file per bookmark in `_bookmarks/` (a collection with
+    `output: false`, read as `site.bookmarks`), filter slugs in `_data/bookmark_types.yml`.
+    The same slugs are the Type choices in `.github/ISSUE_TEMPLATE/bookmark.yml`;
+    the checker fails if the two lists differ.
     Adding a type is TWO edits: the slug here, and a matching page in
     `bookmarks/`. With only the slug the filter pill renders and leads to a
     404, because Jekyll cannot generate a page from a data file without a
     plugin. Same rule for story keywords and `stories/`
   - Story filters: `_data/story_keywords.yml`
-  - Publications: `_data/research.yml`, each with a `summary` and a `tag`
-    (Research, Workshop, Talk, Other).
+  - Publications: one file per work in `_publications/` (a collection with its
+    own page at `/publications/<file name>/`, layout `publication`), each with
+    `summary`, `tag` (Research, Workshop, Talk, Other) and `year`. Google Scholar
+    `citation_*` tags for those pages are written at the end of `head.html`.
+    The file name is the address: never rename one that has been shared.
   - Sections: `_data/sections.yml` — the navigation list, with a `match` of
     `exact` or `prefix` per entry deciding whether child pages mark it as
     current. Adding a section is one edit here; no template changes
@@ -201,7 +207,7 @@ verbatim, so the draft becomes a public download at its own URL.
 
 ## The review game
 
-`/teaching/` is the screen at the front of a classroom and `/teaching/play/` is
+`/teaching/host/` is the screen at the front of a classroom and `/teaching/play/` is
 what a student's phone gets. It has no spec directory; this is the record.
 
 - **Why there is script here.** A room code, a countdown, seventy phones
@@ -262,10 +268,43 @@ what a student's phone gets. It has no spec directory; this is the record.
   reordering options silently changes the right answer. `seconds_per_question`
   is a ceiling, not a wait: a question ends early once every connected phone has
   answered.
-- The host screen is inside the password-protected `/teaching/` page; its markup
-  is `_includes/teaching-host.html`. `/teaching/play/` stays public. Re-run the
-  lock tool after changing questions or that include. The questions are still
-  readable in the public repository.
+- The host screen is its own page, `/teaching/host/` (`noindex`, out of the
+  sitemap), linked from the public `/teaching/` page; its markup is
+  `_includes/teaching-host.html`. It was inside the password-protected teaching
+  page until 4 December 2026 (spec 013). **Cost of that change, accepted by the
+  author:** the answer key is now in a public page's source, so a student who
+  opens `/teaching/host/` and reads the source can see it. The questions were
+  already readable in the public repository.
+
+## Publishing a bookmark from GitHub
+
+The author asked for a way to add bookmarks without editing code (spec 013).
+
+- **The form** is `.github/ISSUE_TEMPLATE/bookmark.yml`: GitHub Issues ->
+  New issue -> New bookmark. **The workflow** is `.github/workflows/bookmark.yml`.
+  It runs `tools/bookmark-from-issue.rb` to write `_bookmarks/<slug>.md`, runs
+  the checker on that file, and only if it passes commits to `main`, starts the
+  deploy and closes the issue. On a problem it comments the checker's output and
+  publishes nothing; editing the issue runs it again.
+- **Only the owner's issues are acted on** (`issue.user.login ==
+  repository_owner`). The repository is public, so anyone can open the form;
+  nothing they write is published. The form text reaches the shell only through
+  an environment variable, never interpolated into a command.
+- **Why the workflow starts the deploy itself:** a commit pushed with the
+  workflow's own token does not trigger other workflows (GitHub's rule against
+  loops), so `pages.yml` also accepts `workflow_dispatch` and the bookmark
+  workflow calls it. This is not on the default deploy path: a normal push to
+  `main` still deploys exactly as before (Principle III).
+- `addedDate` is the day the form was opened, on Alabama time (America/Chicago).
+
+## Share links
+
+`_data/share.yml` lists share targets (LinkedIn today) and
+`_includes/share-links.html` renders them under every story, publication and
+bookmark. They are plain links: nothing loads from LinkedIn until a reader
+clicks, so Principle IV (no external requests) holds. Posting to LinkedIn
+automatically would need a LinkedIn developer app and a token that expires; it
+was discussed and not built.
 
 ## The grade simulator
 
@@ -298,7 +337,8 @@ this is the record.
 
 ## Private pages
 
-`/research/` and `/teaching/` need a password. GitHub Pages has no server to
+`/research/` needs a password. `/teaching/` did too until 4 December 2026,
+when the author made it public (spec 013). GitHub Pages has no server to
 check one and the repository is public, so the text is encrypted before commit
 and `unlock.js` decrypts it in the browser; that is why the script exists.
 
@@ -310,6 +350,8 @@ and `unlock.js` decrypts it in the browser; that is why the script exists.
 - Old versions stay in git history under their old password.
 - Locked pages are `noindex` and out of the sitemap, but shown in the menus with
   a padlock (`locked: true` in `_data/sections.yml`).
+- The lock tool now handles `research` only, so `_private/` needs only
+  `research.yml`.
 
 ## Authoring tools
 

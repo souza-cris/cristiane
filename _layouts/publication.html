@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{%- comment -%}
+  One publication, from a file in _publications/ (spec 013). Its own address
+  lets each work be found and shared on its own; the Google Scholar tags for it
+  are written in head.html.
+{%- endcomment -%}
+<article class="page publication-page">
+  <p class="publication-page__back"><a href="{{ '/publications/' | relative_url }}">publications</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="publication__authors">{{ page.authors }}</p>
+  {% if page.venue != "" %}<p class="publication__venue">{{ page.venue }}</p>{% endif %}
+  {% if page.tag %}<p class="publication__tag">{{ page.tag }}</p>{% endif %}
+  {% if page.summary and page.summary != "" %}<p class="publication-page__summary">{{ page.summary }}</p>{% endif %}
+  {{ content }}
+  <p class="publication-page__actions">
+    {% if page.link and page.link != "" %}<a class="pill-link" href="{{ page.link }}">read the paper</a>{% endif %}
+    {% include share-links.html url=page.url title=page.title %}
+  </p>
+</article>

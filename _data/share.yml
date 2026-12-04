@@ -1,0 +1,10 @@
+# Share links under each story, publication and bookmark (spec 013).
+# Plain links: nothing loads from LinkedIn until a reader clicks one, so no
+# third party sees who reads the site.
+#
+# label : link text, lowercase like the rest of the site
+# url   : the share address up to where the page address goes; the page's full
+#         address is added to the end, encoded
+
+- label: "share on LinkedIn"
+  url: "https://www.linkedin.com/sharing/share-offsite/?url="

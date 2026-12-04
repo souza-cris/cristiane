@@ -15,6 +15,7 @@
     {% endif %}
     <p class="bookmark-item__why">{{ item.whyItMatters }}</p>
     <p class="bookmark-item__takeaway">{{ item.keyTakeaway }}</p>
+    <p class="bookmark-item__share">{% include share-links.html url=item.link %}</p>
   </li>
   {% endfor %}
 </ul>

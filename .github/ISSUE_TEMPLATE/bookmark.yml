@@ -1,0 +1,72 @@
+# The "new bookmark" form (spec 013). Fill it in on GitHub, from a phone or a
+# laptop, and .github/workflows/bookmark.yml turns it into a file in _bookmarks/
+# and publishes it. Only the site owner's forms are published; anyone else's
+# are ignored.
+#
+# The type choices must match the slugs in _data/bookmark_types.yml.
+# `ruby tools/check-data.rb` fails if they drift apart.
+name: New bookmark
+description: Add a bookmark to crissouza.org/bookmarks
+title: "Bookmark: "
+labels: ["bookmark"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: The name of the paper, tool, course or page.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The full address, starting with https://
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - paper
+        - report
+        - project
+        - tool
+        - course
+        - organization
+        - book
+        - talk
+        - dataset
+        - more
+    validations:
+      required: true
+  - type: input
+    id: topics
+    attributes:
+      label: Topics
+      description: Separated by commas, e.g. AI, research, evaluation
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: One to three sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: takeaway
+    attributes:
+      label: Key takeaway
+      description: One to three sentences.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Who made it, e.g. Anthropic, MIT Press, Vaswani et al.
+    validations:
+      required: true

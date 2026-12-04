@@ -1,0 +1,7 @@
+{%- comment -%}
+  Share links from _data/share.yml. Pass `url`: a site path (/stories/...) or a
+  full address (a bookmark's own link). Renders inline, so callers decide the
+  surrounding element.
+{%- endcomment -%}
+{%- if include.url contains '://' -%}{%- assign share_target = include.url -%}{%- else -%}{%- assign share_target = include.url | absolute_url -%}{%- endif -%}
+{%- for s in site.data.share %}<a class="share-link" href="{{ s.url }}{{ share_target | url_encode }}" target="_blank" rel="noopener">{{ s.label }}</a>{% endfor -%}

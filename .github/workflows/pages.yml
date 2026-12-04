@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Lets the bookmark workflow start a deploy. A commit pushed by a workflow
+  # does not trigger this file's push event (GitHub's rule, to stop loops).
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -10,5 +10,5 @@ description: "Papers, reports, tools and courses Cris Souza has found worth keep
   {% include search-box.html target=".bookmark-list" label="search bookmarks" %}
 </div>
 
-{% assign sorted_bookmarks = site.data.bookmarks | sort: "addedDate" | reverse %}
+{% assign sorted_bookmarks = site.bookmarks | sort: "addedDate" | reverse %}
 {% include bookmark-list.html items=sorted_bookmarks empty="No bookmarks yet. Check back soon!" %}

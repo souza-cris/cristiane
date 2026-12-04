@@ -1,5 +1,6 @@
 # The filter pills shown on the bookmarks page, in this order.
-# "slug" must match the `type:` value used in _data/bookmarks.yml.
+# "slug" must match the `type:` value used in each _bookmarks/ file, and the
+# "type" choices in .github/ISSUE_TEMPLATE/bookmark.yml (the checker compares them).
 # "empty" is the message shown when nothing matches that filter.
 #
 # Adding a type here is only half the job: Jekyll cannot generate a page from a

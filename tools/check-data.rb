@@ -95,16 +95,49 @@ def check_required(file, where, entry, fields)
   end
 end
 
+# Reads the front matter of one-file-per-entry folders (_bookmarks/,
+# _publications/, spec 013). Yields the relative path and the parsed hash.
+def each_front_matter(folder)
+  Dir[File.join(ROOT, folder, '*.md')].sort.each do |path|
+    rel = "#{folder}/#{File.basename(path)}"
+    raw = File.read(path, encoding: 'UTF-8')
+    unless raw.start_with?('---')
+      err(rel, 'top of file', 'no front matter block',
+          'the file must open with --- and close the block with ---')
+      next
+    end
+    front = begin
+      YAML.safe_load(raw.split(/^---\s*$/)[1].to_s, permitted_classes: [Date, Time])
+    rescue Psych::SyntaxError => e
+      err(rel, 'front matter', "not valid YAML: #{e.problem}")
+      next
+    end
+    yield rel, (front.is_a?(Hash) ? front : {})
+  end
+end
+
 # ---------------------------------------------------------------- bookmarks
 
-def check_bookmarks
-  file = '_data/bookmarks.yml'
-  entries = load_yaml(file)
-  return unless entries.is_a?(Array)
+# The GitHub "new bookmark" form lists the types as a dropdown, because a form
+# cannot read _data/. Two copies of one list drift, so compare them here.
+def check_bookmark_form(allowed)
+  file = '.github/ISSUE_TEMPLATE/bookmark.yml'
+  form = load_yaml(file)
+  return unless form.is_a?(Hash)
 
+  field = Array(form['body']).find { |f| f.is_a?(Hash) && f['id'] == 'type' }
+  options = field ? Array(field.dig('attributes', 'options')).map(&:to_s) : []
+  return if options == allowed
+
+  err(file, 'type dropdown', "choices #{options.inspect} do not match _data/bookmark_types.yml",
+      "list exactly these, in this order: #{allowed.join(', ')}")
+end
+
+def check_bookmarks
   allowed = slugs('_data/bookmark_types.yml')
-  entries.each_with_index do |entry, i|
-    where = entry['title'] ? "\"#{entry['title']}\"" : "entry #{i + 1}"
+  check_bookmark_form(allowed)
+  each_front_matter('_bookmarks') do |file, entry|
+    where = 'front matter'
     check_required(file, where, entry,
                    %w[title type whyItMatters keyTakeaway link addedDate source])
     check_optional_prose(file, where, entry)
@@ -233,13 +266,13 @@ end
 PUBLICATION_TAGS = %w[Research Workshop Talk Other].freeze
 
 def check_publications
-  file = '_data/research.yml'
-  data = load_yaml(file)
-  return unless data.is_a?(Hash) && data['publications'].is_a?(Array)
-
-  data['publications'].each_with_index do |entry, i|
-    where = entry['title'] ? "\"#{entry['title']}\"" : "entry #{i + 1}"
-    check_required(file, where, entry, %w[title authors venue tag summary])
+  each_front_matter('_publications') do |file, entry|
+    where = 'front matter'
+    check_required(file, where, entry, %w[title authors venue tag summary year])
+    unless entry['year'].to_s.match?(/\A(19|20)\d{2}\z/)
+      err(file, where, "year #{entry['year'].inspect} is not a four-digit year",
+          'write the year the work appeared, e.g. year: 2026')
+    end
     err(file, where, '`link` is missing', 'use link: "" for plain text') unless entry.key?('link')
     if entry['summary'].to_s.strip.empty? && entry.key?('summary')
       err(file, where, '`summary` is empty', 'write one or two sentences')
@@ -394,12 +427,12 @@ end
 # git hook passes the staged files, so a problem in a file you are not touching
 # does not block a commit that has nothing to do with it.
 CHECKS = {
-  '_data/bookmarks.yml' => method(:check_bookmarks),
+  '_bookmarks' => method(:check_bookmarks),
   '_data/journey.yml' => method(:check_journey),
   '_data/sections.yml' => method(:check_sections),
   '_data/social.yml' => method(:check_social),
   '_data/updates.yml' => method(:check_updates),
-  '_data/research.yml' => method(:check_publications),
+  '_publications' => method(:check_publications),
   '_data/study.yml' => method(:check_study),
   '_posts' => method(:check_posts)
 }.freeze

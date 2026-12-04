@@ -22,12 +22,27 @@ url: "https://crissouza.org"
 # file changed nothing on the site. Content belongs in _data/ — and unlike this
 # file, _data/ is picked up by a rebuild without restarting the local server.
 
+# One file per bookmark and per publication (spec 013), so adding one never
+# means editing a long shared list, and the GitHub form can write a new file.
+# Bookmarks have no page of their own; each publication does.
+collections:
+  bookmarks:
+    output: false
+  publications:
+    output: true
+    permalink: "/publications/:name/"
+
 defaults:
   - scope:
       path: ""
       type: "posts"
     values:
       layout: "story"
+  - scope:
+      path: ""
+      type: "publications"
+    values:
+      layout: "publication"
 
 exclude:
   - Gemfile

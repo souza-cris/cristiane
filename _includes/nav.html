@@ -1,5 +1,5 @@
 <nav class="site-nav" aria-label="Main navigation">
-  {% if page.url != '/' %}<a href="{{ '/' | relative_url }}" class="site-nav__brand">main</a>{% endif %}
+  {% if page.url != '/' %}<a href="{{ '/' | relative_url }}" class="site-nav__brand">{{ site.data.profile.name | downcase }}</a>{% endif %}
   <details class="site-nav__menu">
     <summary aria-label="Toggle menu"></summary>
     {% include section-links.html class="site-nav__links" %}

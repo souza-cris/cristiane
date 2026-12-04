@@ -25,7 +25,7 @@ sitemap: false
 {%- for page in site.pages %}
 {%- assign items = -1 -%}
 {%- if page.type -%}
-  {%- assign matched = site.data.bookmarks | where: 'type', page.type -%}
+  {%- assign matched = site.bookmarks | where: 'type', page.type -%}
   {%- assign items = matched.size -%}
 {%- elsif page.keyword -%}
   {%- assign matched = site.posts | where_exp: 'p', 'p.keywords contains page.keyword' -%}
@@ -36,6 +36,11 @@ sitemap: false
     <loc>{{ page.url | absolute_url }}</loc>
   </url>
 {%- endunless %}
+{%- endfor %}
+{%- for pub in site.publications %}
+  <url>
+    <loc>{{ pub.url | absolute_url }}</loc>
+  </url>
 {%- endfor %}
 {%- for post in site.posts %}
   <url>

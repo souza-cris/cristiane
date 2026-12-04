@@ -14,7 +14,7 @@
 #   git commit --no-verify
 
 staged=$(git diff --cached --name-only --diff-filter=ACM \
-         | grep -E '^(_data/.*\.yml|_posts/.*\.md)$')
+         | grep -E '^(_data/.*\.yml|_posts/.*\.md|_bookmarks/.*\.md|_publications/.*\.md)$')
 
 [ -z "$staged" ] && exit 0
 

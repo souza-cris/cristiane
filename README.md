@@ -33,7 +33,8 @@ Two helpers live in `tools/`. They run on your machine, are not part of the site
 
 | To add | Copy | Into |
 |---|---|---|
-| a bookmark | `tools/templates/bookmark.yml` | the end of `_data/bookmarks.yml` |
+| a bookmark | the **New bookmark** form on GitHub, or `tools/templates/bookmark.yml` | a new file in `_bookmarks/` |
+| a publication | `tools/templates/publication.md` | a new file in `_publications/` |
 | a story | `tools/templates/story.md` | a new file in `_posts/` |
 | a journey milestone | `tools/templates/journey.yml` | the right position in `_data/journey.yml` |
 | a home page update | `tools/templates/update.yml` | `_data/updates.yml` |
@@ -49,8 +50,8 @@ ruby tools/check-data.rb
 It reads every content file and tells you what is wrong and how to fix it. It never edits anything.
 
 ```
-_data/bookmarks.yml
-  x "Attention Is All You Need": type "papers" is not a known slug
+_bookmarks/attention-is-all-you-need.md
+  x front matter: type "papers" is not a known slug
     -> use one of: paper, book, talk, tool, dataset, more — did you mean "paper"?
 
 _data/journey.yml
@@ -129,22 +130,31 @@ Write it as HTML, not Markdown. A line starting with `#` in Markdown becomes a g
 
 ### Bookmark
 
-Add an entry to `_data/bookmarks.yml`:
+**From your phone or laptop, no code:** on GitHub, open this repository's **Issues** tab,
+choose **New issue**, then **New bookmark**. Fill in the form and submit. A GitHub Action
+checks it, saves it as a file in `_bookmarks/`, publishes the site and closes the issue. If
+something is wrong, it says what on the issue instead; edit the form and it checks again.
+Only forms you open are published.
+
+**By hand:** each bookmark is one file in `_bookmarks/`. Copy `tools/templates/bookmark.yml`
+into a new file there:
 
 ```yaml
-- title: "Item Title"
-  type: "paper"          # a slug from _data/bookmark_types.yml
-  topicTags: ["AI"]
-  whyItMatters: "Why this is worth someone's time."
-  keyTakeaway: "The one thing to remember."
-  link: "https://example.com"
-  addedDate: "2026-07-25"
-  source: "arXiv"
+---
+title: "Item Title"
+type: "paper"          # a slug from _data/bookmark_types.yml
+topicTags: ["AI"]
+whyItMatters: "Why this is worth someone's time."
+keyTakeaway: "The one thing to remember."
+link: "https://the-real-address.org"
+addedDate: "2026-07-25"
+source: "arXiv"
+---
 ```
 
 Current types: `paper`, `report`, `project`, `tool`, `course`, `organization`, `book`, `talk`, `dataset`, `more`.
 
-**Adding a new type is two edits, not one.** Put the slug in `_data/bookmark_types.yml`, then copy an existing page in `bookmarks/` and change the slug in its permalink, its `type`, and its empty-state message. With only the first edit the filter pill appears and leads to a 404 — Jekyll cannot generate a page from a data file without a plugin.
+**Adding a new type is three edits, not one.** Put the slug in `_data/bookmark_types.yml`, add it to the Type choices in `.github/ISSUE_TEMPLATE/bookmark.yml` (the checker fails until both match), then copy an existing page in `bookmarks/` and change the slug in its permalink, its `type`, and its empty-state message. With only the first edit the filter pill appears and leads to a 404 — Jekyll cannot generate a page from a data file without a plugin.
 
 ### Journey milestone
 
@@ -172,7 +182,10 @@ Three things to know:
 
 ### Publication
 
-Add a block to `_data/research.yml` with a `summary` and a `tag` (`Research`, `Workshop`, `Talk` or `Other`). Set `link: ""` to render the title as plain text instead of a link.
+Each publication is one file in `_publications/` and gets its own page at
+`/publications/<file name>/`, with Google Scholar tags. Copy `tools/templates/publication.md`
+into a new file there. Required: `title`, `authors`, `venue`, `year`, `tag` (`Research`,
+`Workshop`, `Talk` or `Other`) and `summary`. Set `link: ""` if there is no record to link to.
 
 ### Home page update
 
@@ -280,16 +293,22 @@ _data/sections.yml         # Navigation sections, shared by both menus
 _data/social.yml           # Footer links (LinkedIn, Scholar, GitHub, ORCID, Lattes)
 _data/journey.yml          # Journey milestones
 _data/story_keywords.yml   # Story filter slugs
-_data/bookmarks.yml        # Bookmarks
+_bookmarks/                # Bookmarks, one file each (no page of their own)
 _data/bookmark_types.yml   # Bookmark filter slugs
-_data/research.yml         # Publications, each with a tag and summary
+_publications/             # Publications, one file and one page each
+_data/teaching.yml         # Teaching page intro and tool links
+_data/share.yml            # Share links (LinkedIn) under stories, publications, bookmarks
+_data/grade_schemes/       # Grade simulator: one file per course
+.github/ISSUE_TEMPLATE/    # The New bookmark form
+.github/workflows/         # Deploy, and publishing a bookmark from the form
 _data/updates.yml          # Home page "what's new" entries
 _data/study.yml            # Call for participants (one study, one switch)
 _data/profile.yml          # Name, role, affiliation — for search engines
 stories/                   # One thin page per story filter, titled for its term
 bookmarks/                 # One thin page per bookmark filter, titled for its term
 assets/css/style.css       # All styles, plain CSS
-assets/js/search.js        # List filtering, the site's only script
+assets/js/search.js        # List filtering
+assets/js/grades.js        # Grade simulator
 feed.xml                   # Stories feed (Atom), hand-written — no plugin
 sitemap.xml                # Page list for search engines
 favicon.ico                # Browser tab icon (root on purpose — see below)

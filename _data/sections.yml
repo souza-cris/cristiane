@@ -33,7 +33,7 @@
   url: "/bookmarks/"
   match: "prefix"
 
-# locked: true draws a padlock. These pages need a password; see
+# locked: true draws a padlock. That page needs a password; see
 # tools/private-pages.rb.
 - label: "research"
   url: "/research/"
@@ -42,5 +42,4 @@
 
 - label: "teaching"
   url: "/teaching/"
-  match: "exact"
-  locked: true
+  match: "prefix"

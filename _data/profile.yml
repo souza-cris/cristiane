@@ -5,8 +5,8 @@
 # agree exactly. They used to agree because the same words were typed twice,
 # which lasts until one of them is edited. Now both read this file.
 #
-# Nothing here renders as visible text. It is the structured-data source only;
-# what a visitor reads lives in the pages themselves.
+# `name` also renders, lowercased, as the home link at the top of every page
+# (spec 013; it read "main" before). The rest is structured data only.
 #
 # name        : the name to be known by, spelled as everywhere else on the site
 # job_title   : current role, in words a stranger would understand

@@ -6,6 +6,9 @@ layout: default
     <h1>{{ page.title }}</h1>
     <div class="story__meta">
       <time class="story__date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {%- assign words = content | strip_html | number_of_words -%}
+      {%- assign minutes = words | plus: 199 | divided_by: 200 %}
+      <span class="story__reading">{{ minutes }} min read</span>
       {% for keyword in page.keywords %}
       {% assign match = site.data.story_keywords | where: "slug", keyword | first %}
       <a class="story__category" href="{{ '/stories/' | append: keyword | append: '/' | relative_url }}">{{ match.label | default: keyword }}</a>
@@ -31,6 +34,8 @@ layout: default
     <p>{{ page.citation }}</p>
   </footer>
   {% endif %}
+
+  <p class="story__share">{% include share-links.html url=page.url %}</p>
 
   {% if page.exploring_next %}
   <section class="story__exploring">
