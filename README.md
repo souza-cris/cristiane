@@ -35,6 +35,7 @@ Two helpers live in `tools/`. They run on your machine, are not part of the site
 |---|---|---|
 | a bookmark | the **New bookmark** form on GitHub, or `tools/templates/bookmark.yml` | a new file in `_bookmarks/` |
 | a publication | `tools/templates/publication.md` | a new file in `_publications/` |
+| a course in the grade simulator | `tools/templates/grade_scheme.yml` | a new file in `_data/grade_schemes/` |
 | a story | `tools/templates/story.md` | a new file in `_posts/` |
 | a journey milestone | `tools/templates/journey.yml` | the right position in `_data/journey.yml` |
 | a home page update | `tools/templates/update.yml` | `_data/updates.yml` |
@@ -186,6 +187,47 @@ Each publication is one file in `_publications/` and gets its own page at
 `/publications/<file name>/`, with Google Scholar tags. Copy `tools/templates/publication.md`
 into a new file there. Required: `title`, `authors`, `venue`, `year`, `tag` (`Research`,
 `Workshop`, `Talk` or `Other`) and `summary`. Set `link: ""` if there is no record to link to.
+
+### Grade simulator course
+
+The grade simulator at `/teaching/grades/` lets students pick a semester, course and section,
+type their scores, and see their grade so far, a projected final grade, and the score they need
+on any ungraded item for each letter grade. Nothing is saved: scores clear when the page closes.
+
+**Add a course.** Each course is one file in `_data/grade_schemes/`, and it appears in the
+menus on the next build with no other edit.
+
+1. Copy `tools/templates/grade_scheme.yml` to a new file, for example
+   `_data/grade_schemes/spring-2027-mis-200-001.yml`.
+2. Fill it from the syllabus:
+   * `semester`, `course`, `sections` (one file can serve several sections that share a scheme)
+   * `scale`: each letter and its minimum percent. Letters with a minimum below 1 (F, FN)
+     are left out of the "what do I need" list
+   * `categories`: `name`, `weight` (percent; all weights should add to 100, and the page
+     warns if they do not), `drop_lowest` (how many of the lowest scores are dropped) and
+     `items` (the graded items)
+   * `bonuses` (optional): `apply: "item"` adds points to one item's score (set `target` to
+     the item's exact name); `apply: "overall"` adds points to the final percentage
+   * `notes` (optional): text shown under the scores
+3. Build and open `/teaching/grades/` to check it.
+
+Each section has its own link, for example `/teaching/grades/#fall-2026-mis-200-322`.
+The repository is public, so put nothing in a scheme that is not already in the syllabus.
+
+**Calculation rules**, the same as `MIS 200-322 Grade Calculation.xlsx`:
+
+* A category's percent is the average of its entered scores after dropping the lowest
+  `drop_lowest`, and only when more scores than that are entered.
+* Item bonuses are added to that item's score before averaging.
+* Grade so far = weighted average over the categories that have at least one score. This is
+  what Blackboard calls Current Grade.
+* Projected grade fills every ungraded item with the "assume" value on the slider.
+* "What do I need" finds the lowest score (0 to 100) on the chosen item or items that reaches
+  each letter's minimum. Results are not rounded up to the next letter.
+* What-if mode keeps trial scores separate from real ones, shown in dashed boxes.
+
+The code is `_includes/grade-simulator.html`, `assets/js/grades.js` and
+`assets/css/grades.css`. Why the page needs a script is recorded in `CLAUDE.md`.
 
 ### Home page update
 
