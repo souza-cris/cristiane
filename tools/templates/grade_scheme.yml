@@ -48,6 +48,10 @@ bonuses:
     target: "Exam 1"
     help: "Up to 3 points added to your Exam 1 score."
 
+# Optional. Short how-to lines shown under the score instructions, as a list.
+tips:
+  - "Past due and not submitted gets 0: type 0."
+
 # Optional. Anything the math does not cover.
 notes:
   - "Blackboard's Current Grade is your official grade. This page is a guide."

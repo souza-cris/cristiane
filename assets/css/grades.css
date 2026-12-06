@@ -307,6 +307,18 @@
   color: var(--text-muted);
 }
 
+.gs-tips {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.gs-tips:empty {
+  display: none;
+}
+
 .gs-mode.is-on {
   color: var(--gs-wi);
 }

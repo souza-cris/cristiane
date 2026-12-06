@@ -118,6 +118,7 @@
     $('gs-notes').innerHTML = (C.notes || []).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
       (C.source ? '<li>Rules from: ' + esc(C.source) + '</li>' : '');
     $('gs-scaleNote').textContent = C.scale_note || '';
+    $('gs-tips').innerHTML = (C.tips || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('.gs-it input'), function (i) { i.addEventListener('input', onInput); });
     fillTargets(false);
     render();
@@ -275,7 +276,7 @@
     $('gs-tgt').addEventListener('change', function () { render(); });
     $('gs-asm').addEventListener('input', function () { render(); });
 
-    var idle = 'Type each score from Blackboard, 0 to 100. Points work too: type 54/60. Leave a box empty if it is not graded yet.';
+    var idle = 'Type each score from Blackboard, 0 to 100. Points work too: type 54/60.';
     $('gs-wiBtn').addEventListener('click', function () {
       wiMode = !wiMode;
       this.textContent = 'what-if mode: ' + (wiMode ? 'on' : 'off');

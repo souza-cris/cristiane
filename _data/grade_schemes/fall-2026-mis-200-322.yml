@@ -94,6 +94,12 @@ categories:
 
 bonuses: []
 
+# Shown under "Type each score from Blackboard", as a list.
+tips:
+  - "Past due and not submitted gets 0: type 0."
+  - "To simulate dropping the Final Exam, type 0 for it. The lowest exam is dropped."
+  - "For the Stage Gate, type the score you expect."
+
 notes:
   - "AI Experience Bonus: up to 3 points are already added to your Exam 3 score in Blackboard, so type your Exam 3 score as Blackboard shows it. Do not add the bonus again."
   - "Career Fair Bonus: up to 5 points are added to your midterm grade, so it is not part of this final grade calculation."

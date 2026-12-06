@@ -208,6 +208,7 @@ menus on the next build with no other edit.
      `items` (the graded items)
    * `bonuses` (optional): `apply: "item"` adds points to one item's score (set `target` to
      the item's exact name); `apply: "overall"` adds points to the final percentage
+   * `tips` (optional): short how-to lines shown under the score instructions
    * `notes` (optional): text shown under the scores
 3. Build and open `/teaching/grades/` to check it.
 
