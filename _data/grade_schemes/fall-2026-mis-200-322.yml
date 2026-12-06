@@ -92,14 +92,9 @@ categories:
     items:
       - "Stage Gate"
 
-bonuses:
-  - id: "ai"
-    name: "AI Experience Bonus"
-    max: 3
-    apply: "item"
-    target: "Exam 3"
-    help: "Up to 3 points added to your Exam 3 score."
+bonuses: []
 
 notes:
+  - "AI Experience Bonus: up to 3 points are already added to your Exam 3 score in Blackboard, so type your Exam 3 score as Blackboard shows it. Do not add the bonus again."
   - "Career Fair Bonus: up to 5 points are added to your midterm grade, so it is not part of this final grade calculation."
   - "Blackboard's Current Grade is your official grade. This page is a guide."
