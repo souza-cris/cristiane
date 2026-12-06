@@ -209,6 +209,9 @@ menus on the next build with no other edit.
    * `bonuses` (optional): `apply: "item"` adds points to one item's score (set `target` to
      the item's exact name); `apply: "overall"` adds points to the final percentage
    * `tips` (optional): short how-to lines shown under the score instructions
+   * `optional_final` (optional): `item` (the final's exact name, in a category that drops
+     its lowest score) and `decision_date`. Shows a "should I take the final?" box with the
+     student's lowest other exam, and adds the date to the "before you decide" note
    * `notes` (optional): text shown under the scores
 3. Build and open `/teaching/grades/` to check it.
 

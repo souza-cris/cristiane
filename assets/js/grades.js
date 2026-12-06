@@ -160,6 +160,32 @@
         (p.pct == null ? 0 : Math.min(p.pct, 100)) + '%"></div></div><b>' + (p.pct == null ? '—' : f2(p.pct)) + '</b></div>';
     }).join('');
     solve(r);
+    finalAdvice();
+  }
+
+  /* "Should I take the final?" With the lowest score in the category dropped,
+     an optional final can only replace the lowest of the others, so it helps
+     only above that score and can never lower the grade. */
+  function finalAdvice() {
+    var box = $('gs-final'), cfg = C.optional_final || {}, name = cfg.item;
+    var cat = name ? C.categories.filter(function (c) { return c.items.indexOf(name) >= 0; })[0] : null;
+    if (!cat || !(cat.drop_lowest >= 1)) { box.hidden = true; return; }
+    box.hidden = false;
+    var others = cat.items.filter(function (n) { return n !== name; });
+    var lower = cat.name.toLowerCase().replace(/s$/, '');
+    $('gs-finalName').textContent = name.toLowerCase();
+    $('gs-finalIntro').textContent = 'The ' + name + ' is optional. Your lowest ' + lower + ' score is dropped. ' +
+      'If you skip the ' + name + ', it becomes your dropped ' + lower + '. If you take it and score lower than your other ' +
+      lower + 's, it is dropped instead. Taking the ' + name + ' can raise your grade, but it cannot lower it.';
+    var vals = others.map(function (n) { var v = eff(n); return v == null ? null : v + bonusSum('item', n); });
+    if (vals.some(function (v) { return v == null; })) {
+      var list = others.length > 1 ? others.slice(0, -1).join(', ') + ', and ' + others[others.length - 1] : others[0];
+      $('gs-finalX').textContent = 'Enter your ' + list + ' scores to see how much the ' + name + ' can help you.';
+    } else {
+      var x = f2(Math.min.apply(null, vals)).replace(/\.?0+$/, '');
+      $('gs-finalX').textContent = 'Your lowest ' + lower + ' so far: ' + x + '. The ' + name + ' helps you only if you score above ' + x + '.';
+    }
+    $('gs-finalMissed').textContent = 'If you missed an ' + lower + ', it counts as 0, so taking the ' + name + ' will replace it.';
   }
 
   function drawTrack(cur, proj) {
@@ -213,6 +239,9 @@
     drawTrack(r.grade, proj);
     $('gs-asm').disabled = t === 'all';
     $('gs-proj').textContent = 'Projected final grade if every ungraded item gets ' + a + '%: ' + f2(proj) + ' (' + letter(proj) + ').';
+    var fin = (C.optional_final || {}).item, when = (C.optional_final || {}).decision_date;
+    $('gs-before').textContent = 'This result assumes ' + a + '% for anything not graded yet. If some of your work is still missing a grade in Blackboard, your result may change. ' +
+      'Check again once all grades' + (fin ? ' before the ' + fin : '') + ' are posted' + (when ? ', and before ' + when : '') + '.';
     if (!set.length) {
       $('gs-lad').innerHTML = '<tr><td colspan="3">Every item has a score. Turn on what-if mode to try other scores.</td></tr>';
       return;

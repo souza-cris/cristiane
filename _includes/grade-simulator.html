@@ -36,6 +36,19 @@
     <table class="gs-lad" id="gs-lad"></table>
     <p class="gs-sub" id="gs-proj"></p>
     <p class="gs-sub" id="gs-scaleNote"></p>
+    <h3 class="gs-h3">before you decide</h3>
+    <p class="gs-text" id="gs-before"></p>
+  </section>
+
+  {%- comment -%}
+    Shown only for a course whose scheme names an `optional_final` in a
+    category that drops its lowest score. grades.js fills in the numbers.
+  {%- endcomment -%}
+  <section class="gs-card" id="gs-final" hidden>
+    <h2>should I take the <span id="gs-finalName">final</span>?</h2>
+    <p class="gs-text" id="gs-finalIntro"></p>
+    <p class="gs-text gs-final-x" id="gs-finalX"></p>
+    <p class="gs-text" id="gs-finalMissed"></p>
   </section>
 
   <section aria-label="Scores">
@@ -48,6 +61,11 @@
     </div>
     <div id="gs-cats"></div>
     <ul class="gs-notes" id="gs-notes"></ul>
+  </section>
+
+  <section class="gs-card gs-official">
+    <h2>official grade</h2>
+    <p class="gs-text">This simulator is only an estimate and does not save your data. Blackboard is the official record. Go to Gradebook and look at Current Grade at the top right. If the simulator and Blackboard don't match, trust Blackboard and email me.</p>
   </section>
 </div>
 

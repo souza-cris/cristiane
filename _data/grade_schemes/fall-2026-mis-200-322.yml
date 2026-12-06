@@ -94,6 +94,13 @@ categories:
 
 bonuses: []
 
+# The optional final (the "should I take the final?" box). It must be an item in
+# a category that drops its lowest score. decision_date is the last day to
+# decide, as students should read it (e.g. "December 10"); leave "" to omit it.
+optional_final:
+  item: "Final Exam"
+  decision_date: ""
+
 # Shown under "Type each score from Blackboard", as a list.
 tips:
   - "Past due and not submitted gets 0: type 0."
@@ -103,4 +110,3 @@ tips:
 notes:
   - "AI Experience Bonus: up to 3 points are already added to your Exam 3 score in Blackboard, so type your Exam 3 score as Blackboard shows it. Do not add the bonus again."
   - "Career Fair Bonus: up to 5 points are added to your midterm grade, so it is not part of this final grade calculation."
-  - "Blackboard's Current Grade is your official grade. This page is a guide."

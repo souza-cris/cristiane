@@ -48,6 +48,13 @@ bonuses:
     target: "Exam 1"
     help: "Up to 3 points added to your Exam 1 score."
 
+# Optional. An optional final whose score can only help, shown as a
+# "should I take the final?" box. `item` must be in a category with
+# drop_lowest of 1 or more. decision_date: the last day to decide, or "".
+optional_final:
+  item: "Final Exam"
+  decision_date: ""
+
 # Optional. Short how-to lines shown under the score instructions, as a list.
 tips:
   - "Past due and not submitted gets 0: type 0."

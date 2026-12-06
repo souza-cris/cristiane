@@ -435,3 +435,29 @@
     transition: none;
   }
 }
+
+/* Advice text: "before you decide", "should I take the final?", "official grade". */
+.gs-h3 {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  margin: 1.25rem 0 0.4rem;
+}
+
+.gs-text {
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+}
+
+.gs-text:last-child {
+  margin-bottom: 0;
+}
+
+.gs-final-x {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.gs-official {
+  margin-top: 1.5rem;
+  border-left: 3px solid var(--accent);
+}
