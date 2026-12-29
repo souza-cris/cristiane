@@ -84,9 +84,9 @@ Always test locally before pushing. Pushing to `main` triggers `.github/workflow
 ## Key Conventions
 
 - All content lives in Markdown or YAML data files, never hardcoded in HTML templates. If you find yourself pasting the same markup into several pages, extract an include driven by a data file.
-- No JavaScript unless clearly justified, and any exception must be recorded. Mobile nav is CSS-only `<details>`/`<summary>`. There are exactly four scripts: the list search, justified in `specs/004-journey-and-search/plan.md`, the review game, justified in "The review game" below,
+- No JavaScript unless clearly justified, and any exception must be recorded. Mobile nav is CSS-only `<details>`/`<summary>`. There are exactly five scripts: the list search, justified in `specs/004-journey-and-search/plan.md`, the review game, justified in "The review game" below,
   `unlock.js`, justified in "Private pages" below, and `grades.js`, justified in
-  "The grade simulator" below.
+  "The grade simulator" below, and Zig Trivia, justified in "Games" below.
 - Only GitHub Pages-supported plugins. No custom build tools or npm. This is why filter pages are written by hand rather than generated from data.
 - Use `| relative_url` filter for all internal links (required because of `baseurl`).
 - Section `url` values in `_data/sections.yml` are canonical **with a trailing
@@ -334,6 +334,29 @@ this is the record.
   in them that is not already in the syllabus.
 - **Styles are `assets/css/grades.css`**, linked by the page itself, for the
   same reason as `quiz.css`.
+
+## Games
+
+`/games/` lists the games, from `_data/games.yml`. It is not in
+`_data/sections.yml`, so no menu links to it. Each game is a self-contained
+folder of plain files that Jekyll copies as it is. This is the record.
+
+- **Why there is script here.** Zig Trivia (`games/zig-trivia/`) reads questions
+  aloud, plays tunes, keeps turns and stars, and works with a TV remote. None of
+  that can be done with markup and CSS. This is the site's fifth JavaScript
+  exception.
+- **It is two scripts, not one**: `game.js` is the logic and `questions.js` is
+  the question bank, so questions can be edited without touching the logic.
+  Accepted deviation from Principle V, which asks for a single file.
+- **It does not use the site's layout, styles or menus.** It fills the screen,
+  and a menu would be one tap away from ending a child's game.
+- **The master copy is in the `souza-cris/games` repository.** Change it there,
+  then copy the folder here. Editing only this copy means the next copy undoes it.
+- **No outside requests.** The font (Baloo 2, SIL Open Font License) is bundled.
+- **Nothing is sent.** Player names and choices stay in `localStorage` on the
+  device that played.
+- **Sources.** The game repository's `zig-trivia/SOURCES.md` lists the Wikipedia
+  article for each question. Add a line there with every new question.
 
 ## Private pages
 

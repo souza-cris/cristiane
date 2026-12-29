@@ -1,0 +1,13 @@
+# The games page (/games/).
+#
+# intro : one or two sentences under the title
+# games : one block per game. Each needs a label, a url (a site path with
+#         trailing slash) and a note saying who it is for.
+
+intro: >-
+  Games to play with family and friends.
+
+games:
+  - label: "Zig Trivia"
+    url: "/games/zig-trivia/"
+    note: "Ziggy the cat asks the questions. For 1 to 6 players, on a phone, a computer, or a TV: movies, cartoon, music, travel, geography, and history."

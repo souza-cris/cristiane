@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zig Trivia</title>
+<meta name="claude:search" content="A picture and voice trivia game for young children and families. Ziggy, an animated gray cat in a teal armchair, reads each question aloud. Players pick any mix of Movies, Cartoon, Music, Travel, Geography, and History, and any mix of Easy, Moderate, and Expert, then one to six players take turns, with an optional winner at the end. Bright yellow room, large picture buttons. A kids quiz game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8c63d">
+<meta name="apple-mobile-web-app-title" content="Zig Trivia">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home" class="screen">
+  <section class="room">
+    <div class="logo">
+      <h1><span>Z</span><span>i</span><span>g</span> <span>T</span><span>r</span><span>i</span><span>v</span><span>i</span><span>a</span></h1>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+    <button class="ziggy" id="homeZiggy" aria-label="Pet Ziggy"></button>
+  </section>
+  <form class="setup" id="setup">
+    <fieldset>
+      <legend>What do you want to play?</legend>
+      <div class="cats" id="cats"></div>
+      <div class="topics" id="topics"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Who is playing?</legend>
+      <div class="counts" id="howMany" role="group" aria-label="Number of players"></div>
+      <p class="hint">Each player picks one level or mixes a few.</p>
+      <div id="players"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Questions for each player</legend>
+      <div class="counts" id="counts"></div>
+      <p class="hint" id="mixNote"></p>
+    </fieldset>
+    <button type="button" class="switch" id="winner" role="switch"><i></i><span><b>Keep score and name a winner</b><small id="winnerNote"></small></span></button>
+    <p class="warn" id="warn" role="alert"></p>
+    <button class="go" id="start">Play</button>
+    <button type="button" class="soft" id="install" hidden>Add to my phone</button>
+  </form>
+</main>
+
+<main id="game" class="screen" hidden>
+  <header>
+    <button class="round" id="quit" aria-label="Stop the game"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
+    <div class="scores" id="scores"></div>
+    <button class="round" id="mute" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15 8.500q3 3.500 0 7M18 6q5 6 0 12"/><path class="cross" d="m15.500 9.500 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <div class="progress" id="progress"><i></i></div>
+  <div class="ask">
+    <div class="ziggy" id="gameZiggy"></div>
+    <div class="bubble">
+      <p class="tag" id="tag"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <p class="fact" id="fact" aria-live="polite"></p>
+      <div class="acts">
+        <button class="soft" id="again">Hear it again</button>
+        <button class="go" id="next" hidden>Next</button>
+      </div>
+    </div>
+  </div>
+  <div class="options" id="options"></div>
+</main>
+
+<main id="end" class="screen" hidden>
+  <div class="ziggy" id="endZiggy"></div>
+  <h2 id="endTitle" tabindex="-1">Great game!</h2>
+  <div class="results" id="results"></div>
+  <div class="acts">
+    <button class="go" id="replay">Play again</button>
+    <button class="soft" id="change">Change the game</button>
+  </div>
+</main>
+
+<dialog id="sure">
+  <h2>Stop this game?</h2>
+  <p>The stars from this game will be lost.</p>
+  <div class="acts">
+    <button class="go" id="stay">Keep playing</button>
+    <button class="soft" id="leave">Stop</button>
+  </div>
+</dialog>
+
+<dialog id="how">
+  <h2>Add Zig Trivia to your phone</h2>
+  <ol id="steps"></ol>
+  <button class="go" id="gotIt">Got it</button>
+</dialog>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

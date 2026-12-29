@@ -1,0 +1,217 @@
+/* Ziggy's room: mustard wall, teal armchair, gray cat, coral for the main action. */
+@font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--wall:#f8c63d;--floor:#e0a42a;--ink:#14323c;--teal:#2c7389;--deep:#1d566a;--coral:#e4472b;--white:#fff;--mist:#e3f0f3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 17px/1.4 "Baloo 2","Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+h2:focus{outline:none}
+.go{background:var(--coral);color:#fff;font-weight:800;font-size:22px;min-height:56px;padding:6px 32px;border-radius:18px;box-shadow:0 5px 0 #a52f19}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #a52f19}
+.soft{background:var(--mist);font-weight:700;min-height:48px;padding:6px 18px;border-radius:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* Home */
+#home{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.room{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background:linear-gradient(var(--wall) 78%,var(--floor) 78%)}
+.logo{padding:26px 16px 0;z-index:1}
+h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;line-height:1;white-space:nowrap}
+h1 span{display:inline-block;animation:hop 4s infinite}
+h1 span:nth-child(2n){animation-delay:.15s}h1 span:nth-child(3n){animation-delay:.3s}
+@keyframes hop{0%,86%,100%{transform:none}92%{transform:translateY(-12px) rotate(-5deg)}}
+.window{position:absolute;left:6%;top:24%;width:30%;aspect-ratio:3/4;border:12px solid #fff;border-radius:8px;
+  background:linear-gradient(#fff,#fff) 50% 0/10px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 10px no-repeat,linear-gradient(#8fd3ea,#d9f1f4 70%,#7fb767 70%)}
+.room .ziggy{background:none;padding:0;width:min(88%,66vh);z-index:1;margin-bottom:2vh}
+.setup{background:var(--white);padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:26px;justify-content:center}
+legend{font-weight:800;font-size:25px;line-height:1.15;padding:0;margin-bottom:10px}
+.hint{margin:10px 0}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat{background:var(--c);color:#fff;border-radius:20px;padding:12px 6px 8px;font-weight:700;font-size:18px;display:grid;justify-items:center;gap:2px;position:relative;transition:transform .15s}
+.cat svg{width:58px;height:58px}
+.cat[aria-pressed=false]{background:#e8ecee;color:#3f555d}
+.cat[aria-pressed=false] svg{opacity:.45;filter:grayscale(1)}
+[aria-pressed=true].cat::after{content:"✓";position:absolute;top:-7px;right:-5px;width:29px;height:29px;border-radius:50%;background:var(--ink);color:#fff;line-height:30px;font-size:17px}
+#home{overflow-x:clip}
+.topics{display:grid;gap:8px;margin-top:14px}
+.topic-head{width:100%;display:flex;gap:10px;align-items:center;text-align:left;min-height:50px;padding:6px 14px;border-radius:14px;background:var(--mist)}
+.topic-head b{flex:none}.topic-head span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic-head::after{content:"";flex:none;width:11px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}
+.topic-head[aria-expanded=true]::after{transform:rotate(225deg) translate(-2px,-2px)}
+.topic-body{padding:4px 4px 10px;display:grid;gap:8px}
+.topic-body h3{margin:4px 0 0;font-size:17px;font-weight:700}
+.topic-body .chip[aria-pressed=true]::before{content:"✓ "}
+#mixNote:empty{display:none}
+.face{display:block;flex:none;width:52px;height:52px;overflow:visible}
+.player{display:grid;grid-template-columns:52px minmax(90px,1fr) auto;gap:8px;align-items:center;margin-bottom:10px}
+.player input{width:100%;height:48px;border:3px solid var(--p);border-radius:14px;padding:0 12px;font-weight:700;background:#fff}
+.chips,.counts{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:48px;padding:0 13px;border-radius:14px;background:#e8ecee;font-weight:700}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff}
+.counts .chip{min-width:48px}
+.switch{display:flex;gap:14px;align-items:center;text-align:left;background:none;padding:6px 0;min-height:52px}
+.switch i{flex:none;width:64px;height:36px;border-radius:18px;background:#8b9aa0;position:relative;transition:background .2s}
+.switch i::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-checked=true] i{background:var(--deep)}.switch[aria-checked=true] i::after{transform:translateX(28px)}
+.switch b{display:block;font-size:20px;line-height:1.2}.switch small{font-size:16px}
+.warn{color:#a52f19;font-weight:700}.warn:empty{display:none}
+
+/* Ziggy */
+.ziggy svg{display:block;width:100%;height:auto;overflow:visible}
+.ziggy g,.ziggy ellipse,.ziggy path,.ziggy circle{transform-box:view-box}
+.tail{transform-origin:275px 325px;animation:tail 3.400s ease-in-out infinite}
+.torso{transform-origin:200px 340px;animation:breathe 3.400s ease-in-out infinite}
+.head{transform-origin:200px 205px;animation:nod 5s ease-in-out infinite}
+.earR{transform-origin:255px 90px;animation:ear 6s infinite}
+.lid{transform-origin:0 122px;transform:scaleY(.24);animation:blink 4.200s infinite}
+.open,.smile{opacity:0}
+@keyframes tail{50%{transform:rotate(-9deg)}}
+@keyframes breathe{50%{transform:scaleY(1.018)}}
+@keyframes nod{0%,100%{transform:rotate(-1.500deg)}50%{transform:rotate(2deg)}}
+@keyframes ear{0%,90%,96%,100%{transform:none}93%,98%{transform:rotate(9deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(.24)}97%{transform:scaleY(1)}}
+.talk .open{opacity:1;transform-origin:200px 184px;animation:talk .26s ease-in-out infinite alternate}
+.talk .shut{opacity:0}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.happy .eyes{opacity:0}.happy .smile{opacity:1}
+.happy .cat-all{animation:jump .5s ease-out 4}
+.happy .armL{transform-origin:150px 245px;animation:wave .25s ease-in-out infinite alternate}
+@keyframes jump{50%{transform:translateY(-26px)}}
+@keyframes wave{from{transform:rotate(38deg)}to{transform:rotate(68deg)}}
+.oops .head{animation:none;transform:rotate(-11deg)}
+.oops .lid{animation:none;transform:scaleY(.52)}
+
+/* Game */
+#game{min-height:100vh;min-height:100dvh;padding:14px clamp(14px,3vw,32px) 28px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.round{width:52px;height:52px;border-radius:50%;background:#fff;flex:none;padding:11px}
+.round svg{fill:var(--ink);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;display:block}
+.waves,.cross{fill:none}[aria-pressed=false] .cross,[aria-pressed=true] .waves{display:none}
+.scores{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.score{padding:4px 14px;border-radius:14px;font-weight:700;background:#fff8;display:flex;gap:8px;align-items:center;max-width:220px}
+.score b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score.on{background:var(--p);color:#fff}
+.star{width:20px;height:20px;flex:none;fill:#ffd23d;stroke:#7a5300;stroke-width:1.500}
+.progress{height:10px;border-radius:9px;background:#fff8;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .4s}
+/* Ziggy and the question stay on top; the answers take all the room that is left. */
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;flex:none}
+.ask .ziggy{width:min(27vh,24vw)}
+.bubble{background:#fff;border-radius:28px;padding:clamp(16px,3vw,30px);position:relative;display:grid;gap:10px}
+.bubble::before{content:"";position:absolute;left:-24px;top:42%;border:14px solid transparent;border-right-color:#fff;border-left-width:0;border-right-width:26px}
+.bubble h2{font-size:clamp(24px,3.3vw,40px);line-height:1.12;font-weight:800;text-wrap:balance}
+@media(min-width:761px){.bubble{grid-template-columns:minmax(0,1fr) auto;column-gap:24px}.bubble .acts{grid-column:2;grid-row:1/4;flex-direction:column}}
+.opt.long{font-size:clamp(20px,min(2.8vw,5vh),60px)}
+.tag{font-weight:700;color:var(--deep);display:flex;align-items:center;gap:10px}
+.tag b{font-size:1.25em;color:var(--ink);overflow-wrap:anywhere}
+.tag .face,.score .face{animation:silly 1.6s ease-in-out infinite}
+@keyframes silly{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) scale(1.08)}}
+.score .face{width:30px;height:30px}.score:not(.on) .face{animation:none}
+.result .face{width:92px;height:92px;margin:0 auto 4px}.result.won .face{animation:silly .6s ease-in-out infinite}
+.fact{font-size:20px}.fact:empty{display:none}
+.options{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px;flex:1}
+.options[style*="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.options.answered{grid-template-columns:minmax(0,1fr)}.answered .opt.wrong{display:none}
+.answered .opt{font-size:clamp(34px,min(7vw,10vh),130px)}
+.opt{background:#fff;border-radius:24px;padding:12px 10px;min-height:92px;font-weight:700;font-size:clamp(24px,min(3.4vw,6vh),76px);line-height:1.1;display:grid;gap:6px;justify-items:center;align-content:center;box-shadow:0 6px 0 #b98312;transition:transform .15s,opacity .2s;overflow-wrap:break-word}
+.pic{font-size:clamp(54px,min(13vw,24vh),300px);line-height:1.1;white-space:nowrap;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pic.multi{font-size:clamp(34px,min(7vw,14vh),160px);line-height:1.4}
+.options[style*="4"] .pic{font-size:clamp(40px,min(11vw,11vh),190px)}.options[style*="4"] .opt{padding-block:6px}
+.pic svg{width:1.45em;height:.97em;margin:.06em 0;border-radius:6px;box-shadow:0 0 0 2px #14323c33;display:block}
+.opt.reading{transform:translateY(-8px) scale(1.03);outline:5px solid var(--teal)}
+.opt.right{background:#2f8f4e;color:#fff;box-shadow:0 6px 0 #1c6334}
+.opt.wrong{opacity:.4;box-shadow:none}
+.opt:disabled{cursor:default}
+
+/* End */
+#end{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;text-align:center}
+#end .ziggy{width:min(340px,70vw)}
+#end h2{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800}
+.results{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.result{background:var(--p);color:#fff;border-radius:22px;padding:14px 24px;min-width:150px;max-width:260px;font-weight:700;overflow-wrap:anywhere}
+.result strong{display:flex;gap:8px;align-items:center;justify-content:center;font-size:42px;line-height:1.1}
+.result .star{width:36px;height:36px}
+.result.won{outline:6px solid #fff;transform:scale(1.06)}
+.crown{width:54px;display:block;margin:0 auto 2px}
+#end .acts{justify-content:center}
+dialog{border:0;border-radius:26px;padding:26px;color:var(--ink);max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:#14323cb0}
+dialog p{margin:6px 0 18px}
+dialog ol{padding-left:24px;margin:10px 0 18px}dialog li{margin-bottom:6px}
+.confetti{position:fixed;top:-50px;width:28px;height:28px;pointer-events:none;z-index:5;animation:fall linear forwards}
+.confetti .star{width:100%;height:100%}
+@keyframes fall{to{transform:translateY(112vh) rotate(500deg)}}
+
+/* TV: everything grows with the screen, and the remote's position is impossible to miss. */
+@media(min-width:1500px){
+  body{font-size:24px}
+  .bubble h2{font-size:clamp(44px,3.5vw,84px)}
+  .fact,.tag{font-size:32px}
+  .face{width:64px;height:64px}.player{grid-template-columns:64px minmax(90px,1fr) auto}.score .face{width:44px;height:44px}.result .face{width:130px;height:130px}
+  .score,.soft{font-size:28px}.score{max-width:300px}.go{font-size:34px;min-height:76px}
+  .setup{gap:22px;padding:30px 60px}
+  legend{font-size:34px}.cat{font-size:26px}.cat svg{width:76px;height:76px}
+  .switch b{font-size:26px}.switch small{font-size:21px}
+  #end .ziggy{width:460px}.result{font-size:30px;max-width:340px}.result strong{font-size:60px}
+}
+body.keys :focus-visible{outline:7px solid var(--ink);outline-offset:4px}
+body.keys .opt:focus{transform:scale(1.04)}
+
+/* Smaller screens: everybody's face stays on top, but only the player whose turn it is gets a name. */
+@media(max-width:1100px){.score:not(.on) b,.score .star{display:none}.scores{flex-wrap:nowrap;gap:5px}.score{padding:4px 9px;gap:5px}}
+@media(max-width:1500px) and (max-height:600px){.ask .ziggy{width:min(24vh,20vw)}.bubble{padding:12px 24px;gap:4px}.pic{font-size:clamp(50px,22vh,130px)}}
+
+/* Phone and small tablet: one column, large words, answers as full-width rows. */
+@media(max-width:760px){
+  #home{grid-template-columns:minmax(0,1fr)}
+  .room{position:relative;height:auto}
+  .room .ziggy{width:min(250px,60vw);margin:4px 0 12px}
+  .logo{padding-top:18px}h1{font-size:clamp(46px,14vw,72px)}
+  .window{width:21%;border-width:7px;left:3%}
+  #game{gap:10px;padding-top:10px}
+  .ask{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ask .ziggy{width:min(170px,16vh,40vw);justify-self:start;margin-left:6vw}
+  .acts #again{position:absolute;right:0;bottom:calc(100% + 22px)}
+  .score{font-size:15px;padding:3px 5px;max-width:120px;gap:3px}.scores{gap:3px;flex-wrap:wrap}.score b{display:none}.score .face{width:26px;height:26px}
+  .round{width:44px;height:44px;padding:9px}header{gap:4px}
+  .bubble{border-radius:22px;padding:10px 14px;gap:6px;text-align:center;justify-items:center}
+  .bubble::before{top:-20px;left:calc(6vw + min(85px,8vh,20vw) - 13px);border:13px solid transparent;border-bottom-color:#fff;border-top-width:0;border-bottom-width:22px}
+  .bubble h2{font-size:clamp(28px,8vw,42px)}
+  .tag{font-size:16px}.fact{font-size:23px;line-height:1.25}
+  .options{grid-template-columns:minmax(0,1fr);gap:11px}
+  .options.answered .opt{grid-template-columns:auto auto;gap:16px;min-height:64px;font-size:clamp(22px,6vw,40px)}
+  .opt{font-size:clamp(26px,min(8vw,5.4vh),52px);min-height:58px;padding:2px 14px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px}
+  .face{width:44px;height:44px}.player .face,.result .face{width:52px;height:52px}
+  .pic{font-size:clamp(40px,min(19vw,8.4vh),110px)}.pic.multi{font-size:clamp(34px,min(10vw,6vh),60px)}
+  .opt.long,.options[style*="4"] .opt.long{font-size:clamp(19px,5.4vw,30px)}
+  .options[style*="4"] .opt{font-size:clamp(21px,5.9vw,30px);padding:8px;grid-template-columns:minmax(0,1fr);gap:2px}
+  .opt.reading{transform:scale(1.02)}
+}
+/* Phone on its side, and TV browsers with a short screen: question left, answers right. */
+@media(orientation:landscape) and (max-height:460px){
+  #game{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:10px 18px;padding-block:10px;max-width:none}
+  header,.progress{grid-column:1/-1}
+  .round{width:44px;height:44px;padding:9px}
+  .ask{grid-template-columns:minmax(0,1fr);gap:0;align-content:center}
+  .ask .ziggy{width:min(130px,17vh)}
+  .bubble{padding:10px 16px;text-align:center;justify-items:center;gap:6px}.bubble::before{display:none}
+  .bubble h2{font-size:clamp(22px,3.2vw,34px)}.fact{font-size:18px}.tag{font-size:15px}
+  .options{grid-template-columns:minmax(0,1fr);gap:9px}
+  .options[style*="4"] .opt{font-size:20px}
+  .answered.options .opt{font-size:32px}
+  #game.done .ziggy,#game.done #again{display:none}.pic{max-height:1.2em}
+  .acts #again{position:static}
+  .opt{font-size:clamp(21px,2.8vw,30px);min-height:54px;padding:3px 14px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:14px}
+  .pic{font-size:36px}.pic.multi{font-size:26px}
+}
+@media(max-width:520px){
+  .player{grid-template-columns:52px minmax(0,1fr)}
+  .player .chips{margin-bottom:8px;grid-column:1/-1}
+  .chips .chip{flex:1}
+  .cat{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.talk .open{transform:scaleY(.7)}}
