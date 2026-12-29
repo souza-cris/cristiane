@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zig Trivia</title>
-<meta name="claude:search" content="A picture and voice trivia game for young children and families. Ziggy, an animated gray cat in a teal armchair, reads each question aloud. Players pick any mix of Movies, Cartoon, Music, Travel, Geography, and History, and any mix of Easy, Moderate, and Expert, then one to six players take turns, with an optional winner at the end. Bright yellow room, large picture buttons. A kids quiz game.">
+<meta name="claude:search" content="A picture and voice trivia game for young children and families. Ziggy, an animated gray cat in a teal armchair, reads each question aloud. Players pick any mix of Movies, Cartoon, Music, Travel, Geography, History, and Jokes, and any mix of Easy, Moderate, and Expert, then one to six players take turns, with an optional winner at the end. Bright yellow room, large picture buttons. A kids quiz game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8c63d">
 <meta name="apple-mobile-web-app-title" content="Zig Trivia">
@@ -39,6 +39,7 @@
       <div class="counts" id="counts"></div>
       <p class="hint" id="mixNote"></p>
     </fieldset>
+    <button type="button" class="switch" id="sound" role="switch"><i></i><span><b>Sound</b><small id="soundNote"></small></span></button>
     <button type="button" class="switch" id="winner" role="switch"><i></i><span><b>Keep score and name a winner</b><small id="winnerNote"></small></span></button>
     <p class="warn" id="warn" role="alert"></p>
     <button class="go" id="start">Play</button>
@@ -57,6 +58,7 @@
     <div class="ziggy" id="gameZiggy"></div>
     <div class="bubble">
       <p class="tag" id="tag"></p>
+      <span id="art" class="art" aria-hidden="true"></span>
       <h2 id="question" tabindex="-1"></h2>
       <p class="fact" id="fact" aria-live="polite"></p>
       <div class="acts">

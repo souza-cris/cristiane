@@ -12,13 +12,7 @@ const CATS = {
   travel: ['Travel', '#1f6f9c', '<path fill="#fff" d="M29 6q3-5 6 0l2 17 22 14v6l-22-7-1 13 7 5v5l-11-3-11 3v-5l7-5-1-13-22 7v-6l22-14z"/><circle cx="32" cy="13" r="2.500" fill="#1f6f9c"/>'],
   geography: ['Geography', '#2f7040', '<circle cx="32" cy="29" r="22" fill="#8fd3ea"/><path fill="#fff" d="M18 15q9-6 14-2l-3 8-9 3-3 8-6-2q0-9 7-15zm18 12 12-3 5 7-5 13-8 3-1-10-5-4z"/><path d="M50 9a28 28 0 0 1-32 45M32 57v5m-11 0h22" fill="none" stroke="#f8c63d" stroke-width="4" stroke-linecap="round"/>'],
   history: ['History', '#7a5200', '<path fill="#fff" d="M8 56V18h8v6h6v-6h8v14h4V18h8v6h6v-6h8v38H38V46q0-6-6-6t-6 6v10z"/><path fill="#f8c63d" d="M20 14V3l13 4.500-10 4V14zm24 0V3l13 4.500-10 4V14z"/><path fill="#7a5200" d="M16 32h5v8h-5zm27 0h5v8h-5z"/>'],
-};
-const FLAGS = {
-  jp: '<path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
-  it: '<path fill="#009246" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/>',
-  fr: '<path fill="#0055a4" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ef4135" d="M20 0h10v20H20z"/>',
-  de: '<path d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.700h30v7H0z"/><path fill="#ffce00" d="M0 13.300h30V20H0z"/>',
-  br: '<path fill="#009739" d="M0 0h30v20H0z"/><path fill="#fedd00" d="m15 2 12 8-12 8L3 10z"/><circle cx="15" cy="10" r="4.500" fill="#012169"/><path d="M10.800 8.600q5-.6 8.400 3" fill="none" stroke="#fff"/>',
+  jokes: ['Jokes', '#c2410c', '<circle cx="32" cy="32" r="26" fill="#f8c63d"/><path d="m14 25 9 4-9 4m36-8-9 4 9 4" fill="none" stroke="#14323c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path fill="#7b2836" d="M16 38h32q-3 15-16 15T16 38z"/><path fill="#fff" d="M18 38h28l-1 4H19z"/>'],
 };
 
 /* Ziggy: blue British Shorthair, amber eyes, teal armchair, one paw over the armrest. */
@@ -167,6 +161,39 @@ const CALLS = {
   click: { n: 5, len: .04, air: 1, breath: 2600, gap: .06 },
   grunt: { len: .8, hz: [110, 135, 90], mouth: [[400, 600, 350], [1000, 1200, 900]], roll: [20, .4], air: .3 },
   plop: { n: 2, len: .16, hz: [420, 150], pure: 1, gap: .16 },
+  // things
+  whistle: { n: 2, len: .45, hz: [520, 560, 550, 500], mouth: [[600, 700, 600], [1300, 1400, 1300]], air: .5 },
+  beep: { n: 2, len: .22, hz: [415, 415], mouth: [[500, 500], [1300, 1300]] },
+  vroom: { len: 1.3, hz: [70, 110, 190, 120], mouth: [[300, 500, 800, 400], [900, 1200, 1600, 900]], roll: [22, .3], air: .3 },
+  siren: { n: 2, len: .7, hz: [600, 950, 600], mouth: [[800, 1100, 800], [1800, 2000, 1800]] },
+  plane: { len: 1.4, hz: [110, 130, 150, 120], mouth: [[300, 500, 700, 400], [900, 1100, 1300, 900]], air: 1 },
+  chopper: { n: 9, len: .09, air: 1.4, breath: 300, gap: .04 },
+  rocket: { len: 1.5, hz: [50, 60, 95], mouth: [[200, 400, 900], [600, 1000, 1900]], air: 1.6 },
+  horn: { len: 1.2, hz: [110, 110, 108], mouth: [[250, 300, 250], [600, 650, 600]] },
+  bell: { notes: [1568, 1318, 1568, 1318], step: .22, ring: .6, wave: 'sine', vol: .18 },
+  rain: { len: 1.3, air: .6, breath: 4500, roll: [17, .3] },
+  waves: { len: 1.7, air: 1.2, mouth: [[300, 900, 1200, 400], [900, 2000, 2600, 1000]] },
+  fire: { n: 12, len: .03, air: 1, breath: 1800, gap: .07 },
+  zap: { n: 3, len: .1, hz: [900, 200, 1200], mouth: [[900, 700, 1200], [2400, 2000, 2800]], air: .4 },
+  pop: { len: .06, air: 2, breath: 1200 },
+  wind: { len: 1.5, air: 1.3, mouth: [[300, 900, 500, 1100, 300], [700, 1500, 900, 1700, 700]] },
+  strum: { notes: [196, 247, 294, 392, 494], step: .04, ring: .8 },
+  piano: { notes: [262, 330, 392, 523], step: .14, ring: .5 },
+  brass: { notes: [392, 523, 659, 784], step: .16, ring: .25, wave: 'sawtooth', vol: .1 },
+  drum: { notes: [150, 150, 150], step: .18, ring: .3, wave: 'sine', vol: .7 },
+  fiddle: { len: 1, hz: [440, 494, 440, 587], mouth: [[900, 1000, 900, 1100], [2500, 2700, 2500, 2800]], roll: [6, .15] },
+  tick: { n: 4, len: .03, air: 1, breath: 3200, gap: .3 },
+  robot: { notes: [440, 660, 330, 880], step: .1, ring: .1, wave: 'square', vol: .08 },
+  ghost: { len: 1.3, hz: [330, 520, 420, 300], pure: 1 },
+  phone: { n: 2, len: .4, hz: [1000, 1000], pure: 1, roll: [20, .4] },
+  fanfare: { notes: [523, 523, 523, 784], step: .14, ring: .25, wave: 'sawtooth', vol: .1 },
+  twinkle: { notes: [1047, 1319, 1568, 2093], step: .09, ring: .5, wave: 'sine', vol: .15 },
+  crunch: { n: 3, len: .07, air: 1.5, breath: 1700, gap: .12 },
+  steps: { n: 4, len: .06, air: 1.6, breath: 300, gap: .2 },
+  coins: { notes: [1976, 2637, 2349, 2794], step: .07, ring: .3, wave: 'sine', vol: .14 },
+  tractor: { n: 8, len: .08, hz: [80, 60], mouth: [[300, 250], [900, 800]], air: .5 },
+  raspberry: { len: .55, hz: [120, 95, 130, 80], mouth: [[300, 500, 400], [900, 1000, 900]], roll: [38, .5], air: .5 },
+  giggle: { n: 5, len: .1, hz: [700, 900, 650], mouth: [[600, 900, 600], [1700, 1900, 1700]] },
 };
 // Which noise goes with which answer. The answer has to start with the animal, so "Teddy bear" or "Cowboy" stay quiet.
 const NOISE = {
@@ -176,10 +203,21 @@ const NOISE = {
   cluck: 'chicken', crow: 'rooster', hiss: 'snake', trumpet: 'elephant', bubbles: 'fish|octopus|shark|eel', whale: 'whale', boing: 'kangaroo',
   honk: 'penguins?', click: 'crab|spider', grunt: 'camel|koala|reindeer|sloth|giraffe', plop: 'snail|turtles?', hello: 'cat',
 };
-const noiseOf = label => label === 'A turkey' ? 'gobble' : Object.keys(NOISE).find(k => new RegExp(`^(an? |the )?(${NOISE[k]})$`, 'i').test(label));
+// The same for pictures, used when the words do not name an animal, and for the picture next to a question.
+const PICTURE_NOISE = {
+  whistle: '🚂 🚇', beep: '🚗 🚌 🚚 🚦', vroom: '🏎️ 🏁', siren: '🚒', plane: '✈️', chopper: '🚁', rocket: '🚀', horn: '⛵ 🚢', bell: '🔔 🚲 🛴', rain: '🌧️ ☂️ 💧',
+  waves: '🌊 🏖️ 🏝️ 🏄', fire: '🔥 🌋 🕯️', zap: '⚡', pop: '🎈', wind: '🌪️ ❄️ 🏜️ 🥶 ☁️', strum: '🎸 🪕', piano: '🎹', brass: '🎺', drum: '🥁', fiddle: '🎻', tick: '🕐',
+  robot: '🤖 👾', ghost: '👻', phone: '📱 📞', fanfare: '👑 🏰 🏆 🛡️', twinkle: '⭐ 🌙 ☀️ ✨ 🪐 🎆', crunch: '🍪 🥕 🍎 🍏 🌽 🥨 🌮 🍕 🍉', steps: '👟 🚶 🏃', coins: '💰 🪙 💴 💵 💶',
+  tractor: '🚜', giggle: '🤣 😂 😹', moo: '🐄', oink: '🐷', baa: '🐑', quack: '🦆', roar: '🦁 🐻 🦖 🦕', squeak: '🐭 🐰 🐿️', tweet: '🐦', bubbles: '🐟 🐠 🐙', hiss: '🐍', trumpet: '🐘', hello: '🐈 😸', plop: '🐌 🐢', honk: '🐧',
+};
+const pictureNoise = pic => pic && Object.keys(PICTURE_NOISE).find(k => PICTURE_NOISE[k].split(' ').includes(pic));
+const noiseOf = option => { const [pic, label] = split(option); return animalNoise(label) || pictureNoise(pic); };
+const animalNoise = label => label === 'A turkey' ? 'gobble' : Object.keys(NOISE).find(k => new RegExp(`^(an? |the )?(${NOISE[k]})$`, 'i').test(label));
 
 function cry(kind) {
   if (muted || !kind || !audio()) return Promise.resolve();
+  const { notes, step, ring, wave, vol } = CALLS[kind];
+  if (notes) { notes.forEach((f, i) => note(f, ctx.currentTime + .03 + i * step, ring, wave, vol)); return wait((notes.length * step + ring) * 1000); }
   const { len, hz, mouth, roll, air = 0, breath = 900, pure, n = 1, gap = .05 } = CALLS[kind], wobble = .95 + Math.random() * .1;
   for (let k = 0; k < n; k++) {
     const at = ctx.currentTime + .03 + k * (len + gap);
@@ -226,19 +264,21 @@ const TALK = {
   start: ['Ears up!', 'Whiskers ready?', 'Paws ready?', 'Listen with your fluffy ears!', 'Here comes a good one!'],
   yes: ['Purrfect!', 'Pawsome!', 'Yes! High paw!', 'You are the cat\'s whiskers!', 'Yes! My tail is dancing!', 'Wow! Clever kitty!'],
   again: ['Good try! Pick another one, right meow!', 'Oops, slippery paws! Good try! Pick another one.', 'Not that one, kitty. Try again!'],
+  silly: ['Ha ha! That was a silly one! Try again.', 'Hee hee! Silly kitty! Try again.', 'You are so funny! Now pick another one.'],
+  joke: ['Hee hee! You got it!', 'Ha ha! That is the one!', 'Meow ha ha! Yes!'],
   told: ['Good try!', 'Oh, furballs! Good try!', 'That was a tricky one!'],
 };
 const jingle = notes => { if (!muted && audio()) notes.forEach((f, i) => note(f, ctx.currentTime + i * .1, .3)); };
 
 /* ---------- Setup screen ---------- */
 let setup = {
-  cats: Object.keys(CATS), topics: {}, count: 5, n: 2, winner: true,
+  cats: Object.keys(CATS), topics: {}, count: 5, n: 2, winner: true, sound: true,
   // Six seats are always kept, so names come back when the number goes down and up again.
   players: [1, 2, 3, 4, 5, 6].map(i => ({ name: `Player ${i}`, levels: [i === 2 ? 2 : 1] })),
 };
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (s?.players?.length === 6 && s.cats) setup = { cats: s.cats.filter(c => CATS[c]), topics: s.topics || {}, count: s.count || 5, n: s.n || 2, winner: s.winner !== false, players: s.players };
+  if (s?.players?.length === 6 && s.cats) setup = { cats: s.cats.filter(c => CATS[c]), topics: s.topics || {}, count: s.count || 5, n: s.n || 2, winner: s.winner !== false, sound: s.sound !== false, players: s.players };
 } catch {}
 const dealt = shuffle(Object.keys(FACES)); // one face per seat
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(setup)); } catch {} };
@@ -260,7 +300,15 @@ function drawTopics() {
   }).join('');
 }
 
+// One choice for the voice, the tunes, and every noise. The switch here and the speaker button in the game are the same thing.
+function drawSound() {
+  muted = !setup.sound;
+  $('sound').setAttribute('aria-checked', setup.sound);
+  $('soundNote').textContent = setup.sound ? 'Ziggy reads aloud, with music and funny noises.' : 'A quiet game. A grown-up reads the questions.';
+  $('mute').setAttribute('aria-pressed', muted); $('mute').setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+}
 function drawSetup() {
+  drawSound();
   drawTopics();
   const ready = setup.cats.length && active().every(p => p.levels.length);
   $('mixNote').textContent = ready && plan().some(t => t.extra) ? 'There are not enough questions on your topics for this many turns, so Ziggy will mix in others from the same categories and levels.' : '';
@@ -284,6 +332,7 @@ $('setup').addEventListener('click', e => {
   else if (d.level) { const p = setup.players[d.player]; p.levels = toggle(p.levels, +d.level); }
   else if (d.n) setup.n = +d.n;
   else if (b === $('winner')) setup.winner = !setup.winner;
+  else if (b === $('sound')) { setup.sound = !setup.sound; hush(); mood(''); }
   else if (d.count) setup.count = +d.count;
   else return;
   $('warn').textContent = ''; save(); drawSetup(); $(id)?.focus({ preventScroll: true });
@@ -316,7 +365,13 @@ function plan() {
     const pool = [fresh(from(x => hit(x) && x.cat === cat && x.level === level)), fresh(from(x => hit(x) && x.cat === cat)), fresh(from(hit)),
       fresh(from(x => mine(x) && x.cat === cat)), fresh(from(mine)), from(mine)].find(l => l.length);
     const id = pick(pool); used.add(id);
-    turns.push({ player, id, extra: !wanted(QUESTIONS[id]), order: shuffle(QUESTIONS[id].options.map((_, i) => i)) });
+    const options = [...QUESTIONS[id].options], funny = funnyFor(QUESTIONS[id]);
+    let silly = 0; // which wrong answer was swapped for a funny one; 0 means none, since 0 is the right answer
+    if (funny && Math.random() < .5) {
+      silly = 1 + Math.random() * (options.length - 1) | 0;
+      const f = pick(funny); options[silly] = options[0].includes('|') ? f : split(f)[1];
+    }
+    turns.push({ player, id, options, silly, extra: !wanted(QUESTIONS[id]), order: shuffle(QUESTIONS[id].options.map((_, i) => i)) });
   });
   return turns;
 }
@@ -332,13 +387,13 @@ function begin() {
 }
 const picture = pic => {
   if (!pic) return '';
-  if (pic.startsWith('flag:')) return `<span class="pic"><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[pic.slice(5)]}</svg></span>`;
+  if (pic.startsWith('flag:')) return `<span class="pic"><img src="flags/${pic.slice(5)}.svg" alt=""></span>`;
   const many = [...pic.replace(/[\uFE0F\u20E3]|\u200D./gu, '')].length > 1;
   return `<span class="pic${many ? ' multi' : ''}" aria-hidden="true">${pic}</span>`;
 };
 const split = o => o.includes('|') ? o.split('|') : ['', o];
 const turn = () => game.turns[game.at];
-const current = () => QUESTIONS[turn().id];
+const current = () => ({ ...QUESTIONS[turn().id], options: turn().options || QUESTIONS[turn().id].options });
 
 function drawScores() {
   $('scores').innerHTML = game.players.map((p, i) => `<div class="score${i === turn().player ? ' on' : ''}" style="--p:${COLORS[i]}">${face(p.face)}<b>${esc(p.name)}</b>${game.winner ? STAR + p.stars : ''}</div>`).join('');
@@ -348,7 +403,7 @@ function drawTurn() {
   const t = turn(), c = current();
   drawScores();
   $('tag').innerHTML = `${face(game.players[t.player].face)}<span>${game.players.length > 1 ? `<b>${esc(game.players[t.player].name)}</b><br>` : ''}${CATS[c.cat][0]}, ${LEVELS[c.level]}</span>`;
-  $('question').textContent = c.text;
+  $('question').textContent = c.text; $('art').textContent = artOf(c);
   $('fact').textContent = game.done ? c.fact : '';
   $('next').hidden = !game.done;
   $('next').textContent = game.at + 1 < game.turns.length ? 'Next' : 'Finish';
@@ -373,6 +428,7 @@ async function read(fresh) {
     if (!on()) return;
   }
   await say(c.text); if (!on()) return;
+  await cry(pictureNoise(artOf(c))); if (!on()) return;
   if (c.sound) { await tune(c.sound); if (!on()) return; }
   if (muted) return;
   let n = 0;
@@ -381,7 +437,7 @@ async function read(fresh) {
     b.classList.add('reading');
     await say(split(c.options[b.dataset.i])[1], 'talk', n++ % 2 ? .2 : 0); // up and down, like a little song
     if (!on()) return;
-    if (!/who says/.test(c.text)) await cry(noiseOf(split(c.options[b.dataset.i])[1])); // the noise would give this one away
+    if (!/^Listen|who says/.test(c.text)) await cry(+b.dataset.i && +b.dataset.i === turn().silly ? 'raspberry' : noiseOf(c.options[b.dataset.i])); // here a noise would get in the way
     b.classList.remove('reading');
     if (!on()) return;
   }
@@ -395,8 +451,8 @@ $('options').addEventListener('click', async e => {
     drawTurn(); scrollTo(0, 0); mood('happy'); jingle([523, 659, 784, 1047]); confetti(8); $('next').focus({ preventScroll: true });
     await wait(500); if (me !== run) return;
     await cry('yay'); if (me !== run) return;
-    await cry(noiseOf(answer)); if (me !== run) return;
-    await say(pick(TALK.yes), 'happy'); if (me !== run) return;
+    await cry(c.cat === 'jokes' ? 'giggle' : noiseOf(c.options[0])); if (me !== run) return;
+    await say(pick(c.cat === 'jokes' ? TALK.joke : TALK.yes), 'happy'); if (me !== run) return;
     await say(c.fact); if (me !== run) return;
     mood('happy'); purr(1.4);
     await wait(muted ? 1500 : 200); if (me === run) mood('');
@@ -408,7 +464,7 @@ $('options').addEventListener('click', async e => {
     drawTurn(); mood('oops'); jingle([330, 262]);
     await wait(350); if (me !== run) return;
     await cry('sad'); if (me !== run) return;
-    await say(pick(TALK.again), 'oops');
+    await say(pick(i === turn().silly ? TALK.silly : TALK.again), i === turn().silly ? 'happy' : 'oops');
   } else {
     game.done = true; drawTurn(); scrollTo(0, 0); mood('oops'); $('next').focus({ preventScroll: true });
     await wait(350); if (me !== run) return;
@@ -450,10 +506,7 @@ $('change').addEventListener('click', home);
 $('quit').addEventListener('click', () => { hush(); mood(''); $('sure').showModal(); });
 $('stay').addEventListener('click', () => $('sure').close());
 $('leave').addEventListener('click', () => { $('sure').close(); home(); });
-$('mute').addEventListener('click', () => {
-  muted = !muted; hush(); mood('');
-  $('mute').setAttribute('aria-pressed', muted); $('mute').setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
-});
+$('mute').addEventListener('click', () => { setup.sound = !setup.sound; save(); hush(); mood(''); drawSound(); });
 /* TV remote and keyboard: arrows move, OK/Enter selects, Back asks to stop, 1 to 4 answer directly. */
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], 37: [-1, 0], 39: [1, 0], 38: [0, -1], 40: [0, 1] };
 const BACK = [461, 10009]; // the Back button on LG and Samsung remotes

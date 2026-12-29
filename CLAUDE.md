@@ -352,7 +352,8 @@ folder of plain files that Jekyll copies as it is. This is the record.
   and a menu would be one tap away from ending a child's game.
 - **The master copy is in the `souza-cris/games` repository.** Change it there,
   then copy the folder here. Editing only this copy means the next copy undoes it.
-- **No outside requests.** The font (Baloo 2, SIL Open Font License) is bundled.
+- **No outside requests.** The font (Baloo 2, SIL Open Font License) is bundled,
+  and so are the flags (country-flag-icons, MIT License).
 - **Nothing is sent.** Player names and choices stay in `localStorage` on the
   device that played.
 - **Sources.** The game repository's `zig-trivia/SOURCES.md` lists the Wikipedia
